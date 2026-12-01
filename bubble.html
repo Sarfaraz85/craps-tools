@@ -21,12 +21,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .chip b{font-size:21px;white-space:nowrap;line-height:46px}
 .chip small{font-size:14px;font-weight:800;white-space:nowrap;color:var(--mut)}
 .pos{color:var(--good) !important}.neg{color:var(--bad) !important}
-.puck{flex:0 0 68px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:17px}
+.puck{flex:0 0 60px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:17px}
 .puck small{display:none;font-size:11px;letter-spacing:.04em;color:#444}
 .puck.on{background:#f4f4f4 !important;color:#111;border-color:#fff !important}.puck.on small{display:inline}
 .tb{flex:0 0 auto;padding:0 9px;display:flex;align-items:center;gap:5px;font-size:13px;color:#cbd6e2}
 .tb b{font-size:12px;background:var(--p3);border-radius:8px;padding:2px 6px;color:var(--text)}
 .tb.open{border-color:var(--gold) !important;background:var(--p3) !important}
+.tb.stk{flex-direction:column;justify-content:center;gap:1px;padding:0 7px;min-width:48px}
+.tb.stk small{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--mut);line-height:1}
+.tb.stk b{font-size:15px;background:none;padding:0;line-height:1.1}
+.tiersb{flex:0 0 auto;padding:0 9px;font-size:14px;color:var(--gold) !important;border-color:#6b5a2e !important;background:#231d10 !important}
+.chip.stack{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 10px}
+.chip.stack b{line-height:1.05;font-size:19px}.chip.stack small{font-size:12px;line-height:1.15}
 .gear{flex:0 0 48px;font-size:22px !important;justify-content:center;padding:0}
 /* window bar */
 .wbar{display:flex;align-items:center;gap:8px;flex:0 0 auto}
@@ -98,9 +104,47 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .pad .k7{grid-column:span 8;background:var(--seven);border-color:#ff8a7e;font-size:38px}
 .pad .ku{grid-column:span 4;font-size:18px;background:#2a2f38;color:#ffd27a;border-color:#6b5a2e}
 .pad .pt{box-shadow:inset 0 0 0 3px #fff;background:#3a4a5e}
+/* tiers reference overlay */
+.tsheet{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:40;background:#0e141c;display:none;flex-direction:column;border-left:1px solid #2a3646;border-right:1px solid #2a3646}
+.tsheet.open{display:flex}
+.thd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px 12px;background:#141c27;border-bottom:1px solid var(--line)}
+.thd .tt{flex:1;min-width:0}
+.thd h2{font-size:19px;font-weight:900;color:var(--gold);line-height:1.2}
+.thd .vn{display:inline-block;margin-top:2px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:9px;background:#16402a;color:#bfffd9}
+.thd .vn.off{background:#3a2a10;color:#ffd99a}
+.thd .done{flex:0 0 auto;min-height:48px;min-width:84px;border-radius:12px;background:var(--gold);color:#1a1205;font-weight:900;font-size:17px}
+.ttabs{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:8px 10px 0;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:3px}
+.ttabs button{min-height:46px;border-radius:9px;font-weight:900;font-size:16px;color:var(--mut);white-space:nowrap}
+.ttabs button.sel{background:var(--gold);color:#1a1205}
+.tsub{flex:0 0 auto;font-size:12.5px;color:var(--mut);padding:6px 14px 4px;line-height:1.35}
+.tsub b{color:var(--text)}
+.tlist{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 10px calc(14px + env(safe-area-inset-bottom,0px))}
+.tcard{background:#18212c;border:1px solid #34445a;border-radius:14px;padding:10px 11px;margin-top:8px}
+.tcard .th{display:flex;align-items:flex-start;gap:8px}
+.tcard .tn{flex:1;min-width:0;font-size:17px;font-weight:900;line-height:1.2}
+.tcard .tn span{display:inline-block;background:var(--gold);color:#1a1205;border-radius:7px;padding:1px 7px;margin-right:6px;font-size:15px}
+.tcard .tr{text-align:right;flex:0 0 auto}
+.tcard .tot{font-size:17px;font-weight:900;white-space:nowrap}
+.tcard .bk{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.tcard .bk b{color:#ffd27a}
+.tcard .ln{font-size:12.5px;color:var(--mut);margin-top:4px}
+.tcard .ln b{color:var(--text)}
+.tcells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:7px}
+.tcells div{min-width:0;border-radius:8px;background:#222d3a;border:1px solid #3a4a5e;text-align:center;padding:3px 1px 4px}
+.tcells i{display:block;font-style:normal;font-size:11px;font-weight:800;color:var(--mut)}
+.tcells b{display:block;font-size:14.5px;font-weight:900;white-space:nowrap}
+.tcells .ly{background:#3a2610;border-color:var(--gold)}.tcells .ly i{color:var(--gold)}
+.tout{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:8px;padding-top:7px;border-top:1px solid #2a3646}
+.tout div{min-width:0}
+.tout i{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--mut);text-transform:uppercase}
+.tout b{display:block;font-size:15px;font-weight:900;line-height:1.3}
+.tout .w{grid-column:1/-1}
+.tfoot{font-size:12px;color:var(--mut);margin:12px 4px 4px;line-height:1.45}
+@media (max-width:370px){.tcells b{font-size:13px}.ttabs button{font-size:15px}.tcard .tn{font-size:16px}}
 /* sheets */
 .scrim{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.45);display:none}
 .scrim.open{display:block}
+.scrim.fix{position:fixed;z-index:35;background:rgba(0,0,0,.6)}
 .sheet{position:absolute;left:8px;right:8px;top:60px;z-index:20;background:#18212c;border:1px solid var(--gold);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none}
 .sheet.open{display:block}
 .sheet input[type=text],.sheet input[type=number]{width:100%;min-height:48px;border-radius:9px;border:1px solid var(--line);background:#0e141b;color:var(--text);font-size:18px;padding:0 10px}
@@ -134,7 +178,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <div class="top">
     <button class="chip" id="bankBtn" aria-label="Bankroll (tap to change)"><b id="bank">$500</b><small id="pnl">$0</small></button>
     <button class="puck" id="puckBtn" aria-label="Point puck"><small>PT</small><b id="puck">OFF</b></button>
-    <button class="tb" id="loadBtn" aria-label="Load rolls">Rolls <b id="hcInfo">0</b></button>
+    <button class="tb stk" id="loadBtn" aria-label="Load rolls"><small>ROLLS</small><b id="hcInfo">0</b></button>
+    <button class="tb tiersb" id="tierBtn" aria-label="Tier reference">Tiers</button>
     <button class="tb gear" id="setBtn" aria-label="Settings">&#9881;</button>
   </div>
   <div class="scrim" id="scrim"></div>
@@ -173,6 +218,12 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
     <button class="k7" data-r="7">7</button><button class="ku" id="undoBtn">UNDO</button>
   </div>
   <div class="toast" id="toast"></div>
+  <div class="tsheet" id="tierSheet" role="dialog" aria-label="Tier reference">
+    <div class="thd"><div class="tt"><h2>Tier Reference</h2><span class="vn" id="tierVig">5% vig ON</span></div><button class="done" id="tierDone">Done</button></div>
+    <div class="ttabs" id="tierTabs"><button data-g="10">NO 4 / 10</button><button data-g="5">NO 5 / 9</button><button data-g="6">NO 6 / 8</button></div>
+    <div class="tsub" id="tierSub"></div>
+    <div class="tlist" id="tierList"></div>
+  </div>
 </div>
 <script>
 //ENGINE>
@@ -332,7 +383,22 @@ var ENG = (function () {
     if (!isFinite(s.cash) || BOX.indexOf(s.avoid) < 0) throw new Error("bad");
     var st = new Store(s); st.log = parseLog(o.l); st.replay(); return st;
   };
-  return { BOX: BOX, WAYS: WAYS, WINS: WINS, R2C: R2C, C2R: C2R, init: init, bets: bets, apply: apply, placeWin: placeWin, layWin: layWin, layFor: layFor, vigOf: vigOf, sevenNet: sevenNet,
+  // tier reference: 6 tiers x 3 avoid groups (well-rounded lays)
+  var TIER_BASE = [5, 10, 25, 50, 75, 100];
+  var TIER_LAY = { 10: [75, 150, 350, 750, 1100, 1500], 5: [60, 120, 270, 540, 810, 1080], 6: [42, 84, 210, 420, 630, 840] };
+  function tierGroup(n) { return n === 4 || n === 10 ? 10 : n === 5 || n === 9 ? 5 : 6; }
+  function tiers(avoid, vig) {
+    var g = tierGroup(avoid), cum = 0;
+    return TIER_BASE.map(function (u, i) {
+      var lay = TIER_LAY[g][i], places = {}, pt = 0, wins = {};
+      BOX.forEach(function (n) { if (n !== avoid) { places[n] = n === 6 || n === 8 ? u * 6 / 5 : u; pt += places[n]; wins[n] = placeWin(n, places[n]); } });
+      var ws = Object.keys(wins).map(function (k) { return wins[k]; }), mn = Math.min.apply(null, ws), mx = Math.max.apply(null, ws);
+      var lw = layWin(avoid, lay), v = vig ? vigOf(lw) : 0, total = pt + lay, bank = cum + total; cum += lay;
+      return { tier: i + 1, base: u, avoid: avoid, places: places, placeTotal: pt, chips: BOX.filter(function (n) { return n !== avoid; }).map(function (n) { return places[n]; }),
+        lay: lay, total: total, bankroll: bank, wins: wins, winMin: mn, winMax: mx, hit3: [c2(3 * mn), c2(3 * mx)], layWin: lw, vig: v, sevenOut: c2(lw - v - pt), layLoss: -lay };
+    });
+  }
+  return { TIER_BASE: TIER_BASE, TIER_LAY: TIER_LAY, tierGroup: tierGroup, tiers: tiers, BOX: BOX, WAYS: WAYS, WINS: WINS, R2C: R2C, C2R: C2R, init: init, bets: bets, apply: apply, placeWin: placeWin, layWin: layWin, layFor: layFor, vigOf: vigOf, sevenNet: sevenNet,
     parseRolls: parseRolls, parseLocation: parseLocation, seedTok: seedTok, zstat: zstat, word: word, hotcold: hotcold, acrossLabel: acrossLabel, acrossBase: acrossBase,
     Store: Store, tokStr: tokStr, parseLog: parseLog, money: money, sgn: sgn, MAX_LOG: MAX_LOG };
 })();
@@ -379,6 +445,7 @@ if (typeof module !== "undefined") module.exports = ENG;
     // top bar
     $("bank").textContent = M(s.cash);
     var pe = $("pnl"); pe.textContent = SG(pnl); pe.className = pnCls(pnl);
+    var cb = $("bankBtn"); cb.classList.remove("stack"); if (cb.scrollWidth > cb.clientWidth + 1) cb.classList.add("stack");
     $("puck").textContent = s.point ? String(s.point) : "OFF"; $("puckBtn").classList.toggle("on", !!s.point);
     $("hcInfo").textContent = String(hc.N);
     // window bar + 7s
@@ -457,10 +524,38 @@ if (typeof module !== "undefined") module.exports = ENG;
   }
   ["tiles", "pressRow", "ctlRow", "status"].forEach(function (id) { $(id).addEventListener("click", stratClick); });
   $("winSeg").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; win = +t.getAttribute("data-w"); lsSet(UIKEY, String(win)); render(); });
-  var sheets = { loadSheet: "loadBtn", puckSheet: "puckBtn", bankSheet: "bankBtn", setSheet: "setBtn" };
-  function closeSheets() { Object.keys(sheets).forEach(function (id) { $(id).classList.remove("open"); $(sheets[id]).classList.remove("open"); }); $("scrim").classList.remove("open"); }
+  var sheets = { loadSheet: "loadBtn", puckSheet: "puckBtn", bankSheet: "bankBtn", setSheet: "setBtn", tierSheet: "tierBtn" };
+  function closeSheets() { Object.keys(sheets).forEach(function (id) { $(id).classList.remove("open"); $(sheets[id]).classList.remove("open"); }); $("scrim").classList.remove("open", "fix"); }
   function toggleSheet(id) { var o = !$(id).classList.contains("open"); closeSheets(); if (o) { $(id).classList.add("open"); $(sheets[id]).classList.add("open"); $("scrim").classList.add("open"); } return o; }
   $("scrim").addEventListener("click", closeSheets);
+  // ---- tier reference overlay (read-only; never touches game state) ----
+  var tierTab = 10, TDEF = { 10: 10, 5: 5, 6: 6 };
+  function MC(x) { var a = Math.abs(Math.round(x * 100) / 100), s = a % 1 ? a.toFixed(2) : String(a); s = s.replace(/^(\d+)(\d{3})/, "$1,$2"); return (x < -0.004 ? "\u2212$" : "$") + s; }
+  function SC(x) { return (x > 0.004 ? "+" : "") + MC(x); }
+  function winText(r) {
+    var by = {}; Object.keys(r.wins).forEach(function (n) { var w = r.wins[n]; (by[w] = by[w] || []).push(n); });
+    return Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (w) { return by[w].join("/") + " " + SC(w); }).join(" \u00b7 ");
+  }
+  function renderTiers() {
+    var s = store.cur, g = tierTab, av = ENG.tierGroup(s.avoid) === g ? s.avoid : TDEF[g], other = { 10: 4, 4: 10, 5: 9, 9: 5, 6: 8, 8: 6 }[av];
+    var vn = $("tierVig"); vn.textContent = s.vig ? "5% vig ON" : "No vig"; vn.classList.toggle("off", !s.vig);
+    Array.prototype.forEach.call(document.querySelectorAll("#tierTabs button"), function (el) { el.classList.toggle("sel", +el.getAttribute("data-g") === g); });
+    var odds = { 10: "1:2", 5: "2:3", 6: "5:6" }[g];
+    $("tierSub").innerHTML = "Shown as <b>NO " + av + "</b> (NO " + other + " is the same money) \u00b7 lay " + av + " pays " + odds;
+    $("tierList").innerHTML = ENG.tiers(av, s.vig).map(function (r) {
+      var cells = ENG.BOX.map(function (n) { return n === av ? '<div class="ly"><i>LAY ' + n + "</i><b>" + MC(r.lay) + "</b></div>" : "<div><i>" + n + "</i><b>" + MC(r.places[n]) + "</b></div>"; }).join("");
+      return '<div class="tcard" data-tier="' + r.tier + '"><div class="th"><div class="tn"><span>T' + r.tier + "</span>" + MC(r.base) + ' base</div><div class="tr"><div class="tot">Total ' + MC(r.total) + '</div><div class="bk">Bankroll <b>' + MC(r.bankroll) + "</b></div></div></div>" +
+        '<div class="ln">Places <b>' + MC(r.placeTotal) + "</b> (" + r.chips.join("\u00b7") + ") \u00b7 Lay <b>" + MC(r.lay) + "</b></div>" +
+        '<div class="tcells">' + cells + "</div>" +
+        '<div class="tout"><div class="w"><i>Box win</i><b class="bw">' + winText(r) + '</b></div><div><i>7-out net</i><b class="so ' + (r.sevenOut >= 0 ? "pos" : "neg") + '">' + SC(r.sevenOut) + "</b></div>" +
+        '<div><i>3 hits</i><b class="h3r">' + MC(r.hit3[0]) + "\u2013" + MC(r.hit3[1]) + '</b></div><div><i>Lay loss (' + av + ')</i><b class="ll neg">' + MC(r.layLoss) + "</b></div>" +
+        '<div><i>7 on come-out</i><b class="co pos">' + SC(Math.round((r.layWin - r.vig) * 100) / 100) + "</b></div></div></div>";
+    }).join("") + '<div class="tfoot"><b>Bankroll</b> = cash to put that tier up after losing every lower tier\u2019s lay with zero hits. 6 &amp; 8 are always $6 multiples. 7-out net = lay win ' + (s.vig ? "minus 5% vig " : "") + "minus all places.</div>";
+  }
+  $("tierBtn").addEventListener("click", function () { if (!toggleSheet("tierSheet")) return; $("scrim").classList.add("fix"); tierTab = ENG.tierGroup(store.cur.avoid); renderTiers(); $("tierList").scrollTop = 0; });
+  $("tierTabs").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; tierTab = +t.getAttribute("data-g"); renderTiers(); $("tierList").scrollTop = 0; });
+  $("tierDone").addEventListener("click", closeSheets);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheets(); });
   $("bankBtn").addEventListener("click", function () {
     if (!toggleSheet("bankSheet")) return;
     var b0 = store.cur.bank0; $("bankMsg").textContent = "Now " + M(b0) + " start \u00b7 P/L " + SG(store.cur.cash - b0);
@@ -493,6 +588,7 @@ if (typeof module !== "undefined") module.exports = ENG;
     if (!window.confirm("Reset session? Clears rolls, hot/cold and P/L (keeps bankroll, NO and vig settings).")) return;
     var c = store.cur; store = new ENG.Store(ENG.init({ bank0: c.bank0, avoid: c.avoid, lay410: c.lay410, vig: c.vig })); save(); closeSheets(); render(); toast("New session");
   });
+  window.addEventListener("resize", function () { render(); });
   render();
   if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
 })();

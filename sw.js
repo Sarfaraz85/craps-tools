@@ -1,5 +1,5 @@
 /* network-first so a new deploy shows up when online; cache keeps it usable offline */
-const CACHE = "craps-play-pages-v4";
+const CACHE = "craps-play-pages-v5";
 const ASSETS = ["./","index.html","roll-play.html","bubble.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 
 self.addEventListener("install", function (e) {
