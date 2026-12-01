@@ -6,81 +6,90 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Bubble Craps</title>
 <style>
-:root{--bg:#0b0f15;--p1:#141b24;--p2:#1c2632;--p3:#273343;--line:#334256;--text:#f1f5fa;--mut:#9fb0c4;--gold:#f0c060;--good:#2fd07a;--goodbg:#0f5a33;--bad:#ff5d5d;--badbg:#6a1717;--seven:#c8372b;
---h1:#7a4a12;--h2:#b04a0a;--h3:#d42814;--c1:#1c4a6b;--c2:#1660c0;--c3:#3a86ff;--neu:#1e2834;--neucell:#3a4655;
+:root{--bg:#0b0f15;--p1:#141b24;--p2:#1c2632;--p3:#273343;--line:#334256;--text:#f1f5fa;--mut:#9fb0c4;--gold:#f5b82e;--good:#2fd07a;--goodbg:#0f4a2c;--bad:#ff5d5d;--badbg:#5a1515;--seven:#c8372b;
+--h1:#a8641e;--h2:#e0701e;--h3:#ff4a2a;--c1:#3a7bb0;--c2:#3d8cff;--c3:#9fd0ff;--neucell:#4a5666;
 --ui:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:var(--text);font-family:var(--ui)}
 body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:520px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;position:relative}
-.top{display:flex;gap:5px;align-items:stretch;flex:0 0 auto}
-.top button{min-height:48px;border-radius:10px;background:var(--p2);border:1px solid var(--line);padding:0 6px;font-weight:700}
-.money{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-width:0;line-height:1.1}
-.money small{font-size:10px;font-weight:700;color:var(--mut);letter-spacing:.05em}
-.money b{font-size:19px;white-space:nowrap}
-#bankBtn{border:1.5px solid var(--gold) !important;background:#2a2412 !important}
-#bankBtn b::after{content:" \270E";font-size:14px;color:var(--gold)}
-.pos{color:var(--good)}.neg{color:var(--bad)}
-.puck{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
-.puck small{font-size:9px;color:var(--mut);letter-spacing:.06em}
-.puck b{font-size:18px}
-.puck.on{background:#f4f4f4 !important;color:#111;border-color:#fff !important}
-.puck.on small{color:#444}
-.tbtn{flex:0 0 auto;font-size:13px;min-width:48px}
-#loadBtn.open{background:var(--p3);border-color:var(--gold)}
-.hchead{display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12px;color:var(--mut);min-height:18px}
-.hchead .sp{flex:1}.hchead b{color:var(--text)}
-.legend{display:inline-flex;gap:3px;align-items:center}
-.legend i{font-style:normal;font-size:11px;font-weight:700;color:#cbd6e2;background:var(--p2);border-radius:3px;padding:1px 4px}
-.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;flex:0 0 auto}
-.tile{border-radius:10px;background:var(--neu);border:1px solid var(--line);padding:3px 3px 4px;text-align:center;position:relative;min-width:0}
-.tile .n{font-size:27px;font-weight:800;line-height:1.02}
-.tile .lb{font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1.2;white-space:nowrap}
-.tile .ct{font-size:11px;font-weight:600;color:#d7e1ec;line-height:1.2;white-space:nowrap}
-.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:3px 0 1px}
-.cells span{height:16px;border-radius:3px;background:var(--neucell);border:1px solid rgba(255,255,255,.12)}
-.cells span.dim{background:#232b35;border-style:dashed;border-color:#3a4552}
+/* top bar */
+.top{display:flex;gap:5px;align-items:stretch;flex:0 0 auto;height:48px}
+.top button{border-radius:11px;background:var(--p2);border:1px solid var(--line);font-weight:800;min-width:48px}
+.chip{flex:1 1 auto;display:flex;align-items:baseline;gap:8px;padding:0 12px;min-width:0;border:1.5px solid #8a6a22 !important;background:#221d10 !important;overflow:hidden}
+.chip b{font-size:21px;white-space:nowrap;line-height:46px}
+.chip small{font-size:14px;font-weight:800;white-space:nowrap;color:var(--mut)}
+.pos{color:var(--good) !important}.neg{color:var(--bad) !important}
+.puck{flex:0 0 68px;display:flex;align-items:center;justify-content:center;gap:3px;font-size:17px}
+.puck small{display:none;font-size:11px;letter-spacing:.04em;color:#444}
+.puck.on{background:#f4f4f4 !important;color:#111;border-color:#fff !important}.puck.on small{display:inline}
+.tb{flex:0 0 auto;padding:0 9px;display:flex;align-items:center;gap:5px;font-size:13px;color:#cbd6e2}
+.tb b{font-size:12px;background:var(--p3);border-radius:8px;padding:2px 6px;color:var(--text)}
+.tb.open{border-color:var(--gold) !important;background:var(--p3) !important}
+.gear{flex:0 0 48px;font-size:22px !important;justify-content:center;padding:0}
+/* window bar */
+.wbar{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.seg{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--p1);border:1px solid var(--line);border-radius:11px;padding:2px;gap:2px}
+.seg button{min-height:44px;border-radius:9px;font-size:15px;font-weight:800;color:var(--mut)}
+.seg button.sel{background:var(--p3);color:#fff;box-shadow:inset 0 0 0 1.5px #8aa0b8}
+.s7{flex:0 0 auto;display:flex;align-items:center;gap:5px;height:44px;padding:0 10px;border-radius:11px;background:var(--p1);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut)}
+.s7 i{font-style:normal;width:20px;height:20px;border-radius:5px;background:var(--seven);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.s7 b{color:#fff;font-size:17px}
+/* tiles = one-tap NO selector */
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;flex:0 0 auto}
+.tile{position:relative;min-width:0;height:84px;border-radius:12px;background:#1e2834;border:1.5px solid #3c4a5c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px 6px}
+.tile .n{font-size:32px;font-weight:800;line-height:1;margin-top:7px}
+.tile.h1{background:#3a2610;border-color:#a8641e}.tile.h2{background:#5c2a0a;border-color:#f08a3a}.tile.h3{background:#7c1a0e;border-color:#ff8a6a}
+.tile.c1{background:#132f45;border-color:#3a7bb0}.tile.c2{background:#0f3f7a;border-color:#5aa0ff}.tile.c3{background:#1452b4;border-color:#cfe6ff}
+.tile.av{outline:3px solid var(--gold);outline-offset:1px;box-shadow:0 0 12px rgba(245,184,46,.55)}
+.tile.av2{outline:2px dashed rgba(245,184,46,.6);outline-offset:1px}
+.tile .nb{position:absolute;top:-1px;left:-1px;background:var(--gold);color:#1a1205;font-size:10px;font-weight:900;padding:2px 5px 2px 4px;border-radius:11px 0 8px 0;letter-spacing:.03em}
+.tile .snow{position:absolute;top:2px;right:4px;font-size:13px;line-height:1}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;background:rgba(0,0,0,.5);border-radius:5px;padding:2px}
+.cells span{height:11px;border-radius:2px;background:var(--neucell);opacity:.7}
+.cells span.sel{opacity:1;box-shadow:0 0 0 2px #fff}
+.cells span.dim{background:transparent;border:1px dashed #56657a;opacity:.6}
 .cells .h1{background:var(--h1)}.cells .h2{background:var(--h2)}.cells .h3{background:var(--h3)}
 .cells .c1{background:var(--c1)}.cells .c2{background:var(--c2)}.cells .c3{background:var(--c3)}
-.tile.h1{background:#3a2610;border-color:#a8641e}.tile.h2{background:#5a2a0c;border-color:#e07a2a}.tile.h3{background:#7a1a10;border-color:#ff7b5c}
-.tile.c1{background:#132f45;border-color:#3a7bb0}.tile.c2{background:#103e75;border-color:#5aa0ff}.tile.c3{background:#1450b0;border-color:#bcd8ff}
-.tile.coldest{outline:2px solid #bfe3ff;outline-offset:-1px;box-shadow:0 0 10px rgba(120,190,255,.6)}
-.tile .snow{position:absolute;top:1px;right:3px;font-size:13px}
-.tile.av::before{content:"NO";position:absolute;top:2px;left:3px;font-size:9px;font-weight:800;color:var(--gold)}
-.ticker{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow:hidden;flex:0 0 auto;height:30px;align-items:center}
-.ticker .r{min-width:0;height:26px;border-radius:5px;background:var(--p2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut)}
-.ticker .r.box{color:var(--text)}
-.ticker .r.s7{background:var(--seven);color:#fff}
-.ticker .r.first{outline:2px solid var(--gold);color:#fff}
-.ticker .r.sd{opacity:.55}
-.ticker .empty{grid-column:1/-1;font-size:12px;color:var(--mut);white-space:nowrap}
-.row{display:flex;gap:4px;flex:0 0 auto}
-.row button{flex:1 1 0;min-height:46px;border-radius:9px;background:var(--p2);border:1px solid var(--line);font-weight:700;font-size:14px;min-width:0;padding:0 2px;white-space:nowrap}
-.row button.sel{background:var(--gold);color:#1a1205;border-color:var(--gold)}
-.row button.go{background:#164a33;border-color:var(--good);color:#fff}
-.row button.hot{background:var(--good);color:#04210f;border-color:#9ff5c4;animation:pulse 1.2s ease-in-out infinite}
-.row button.vig{flex:0 0 58px;font-size:12px;color:#cbd6e2}
-.row button.vig.offv{color:#ffb4b4;border-color:#8a4b4b}
-.row button.boff{flex:1.25 1 0;background:#2b3240;border-color:#6a7a90;font-size:13px}
-.row button.boff.on{background:#c0392b;border-color:#ffb199;color:#fff}
-.row button:disabled{opacity:.38}
-.row button small{display:block;font-size:10px;font-weight:600;opacity:.85;line-height:1}
+.cells span.h1,.cells span.h2,.cells span.h3,.cells span.c1,.cells span.c2,.cells span.c3{opacity:.85}
+.cells span.sel{opacity:1}
+/* ticker */
+.ticker{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow:hidden;flex:0 0 auto;height:28px;align-items:center;padding:0 2px}
+.ticker .r{min-width:0;height:24px;border-radius:5px;background:var(--p2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut)}
+.ticker .r.box{color:var(--text)}.ticker .r.s7{background:var(--seven);color:#fff}
+.ticker .r.first{outline:2px solid var(--gold);color:#fff}.ticker .r.sd{opacity:.5}
+.ticker .empty{grid-column:1/-1;font-size:12.5px;color:var(--mut);white-space:nowrap}
+/* status strip */
+.status{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:50px;border-radius:12px;padding:5px 10px;background:#17222f;border:1.5px solid #34506e}
+.status .t{flex:1 1 auto;min-width:0}
+.status .l1{font-size:14.5px;font-weight:800;line-height:1.25}
+.status .l2{font-size:12.5px;color:var(--mut);line-height:1.3;margin-top:1px}
+.status .l2 b{color:var(--text)}
+.status.co{background:#262212;border-color:#8a7232}
+.status.win{background:var(--goodbg);border-color:var(--good)}
+.status.warn{background:var(--badbg);border-color:var(--bad)}
+.status.off{background:#5a3a08;border-color:#ffb030}
+.status.ax{background:#20173a;border-color:#7d62c8}
+.status button{flex:0 0 auto;min-height:44px;min-width:76px;border-radius:10px;font-weight:900;font-size:14px;background:#fff;color:#4a2a00}
+/* action rows */
+.row{display:flex;gap:5px;flex:0 0 auto}
+.row button{flex:1 1 0;min-height:48px;border-radius:11px;background:var(--p2);border:1px solid var(--line);font-weight:800;font-size:16px;min-width:0;padding:0 4px;white-space:nowrap}
+.row button.go{background:#143f2c;border-color:#2f9a62;color:#eafff3}
+.row button.sel{background:#3a3220;border-color:var(--gold);color:var(--gold)}
+.row button:disabled{opacity:.35}
+.row .prog{flex:1.7 1 0;display:flex;align-items:center;justify-content:center;gap:8px}
+.dots{display:inline-flex;gap:4px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid #7f90a6}.dots i.on{background:var(--good);border-color:var(--good)}
+.row .prog.hot{background:var(--good);color:#04210f;border-color:#b5ffd6;animation:pulse 1.2s ease-in-out infinite}
+.row .prog.hot .dots i{background:#04210f;border-color:#04210f}
+.row .boff{flex:1.2 1 0;background:#202a36;border-color:#4b5b70;color:#e6eef7;font-size:15px}
+.row .boff::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:6px;vertical-align:1px}
+.row .boff.on::before{background:#fff}
+.row .boff.on{background:#c0392b;border-color:#ffb199;color:#fff}
+.row .back{flex:1.3 1 0;color:var(--gold)}
+.row[hidden]{display:none}
 @keyframes pulse{50%{box-shadow:0 0 0 3px rgba(47,208,122,.45)}}
-.sum{flex:0 0 auto;font-size:12.5px;line-height:1.35;color:var(--mut);padding:0 2px}
-.sum b{color:var(--text)}
-.sum .l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.next{flex:0 0 auto;display:flex;align-items:center;gap:6px;border-radius:12px;padding:6px 8px;min-height:56px;background:#1b2a3c;border:2px solid #3f6a99}
-.next .t{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;line-height:1.2}
-.next .t small{display:block;font-size:12px;font-weight:600;color:#cfe3f7;margin-top:1px}
-.next.co{background:#2b2615;border-color:#a88a3a}
-.next.win{background:var(--goodbg);border-color:var(--good)}
-.next.warn{background:var(--badbg);border-color:var(--bad)}
-.next.off{background:#5a3a08;border-color:#ffb030}
-.next.ax{background:#23183a;border-color:#8c6bd6}
-.next button{flex:0 0 auto;min-height:44px;min-width:64px;border-radius:9px;font-weight:800;font-size:14px;padding:0 8px}
-.next .b1{background:#fff;color:#063b1f}.next .b2{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
-.next .hint{background:var(--c2);color:#fff;border:1px solid #9cc8ff;font-size:12px;min-width:0;padding:0 7px}
+/* keypad */
 .pad{flex:1 1 auto;min-height:max(330px,38vh);display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:.72fr 1fr 1fr 1fr;gap:7px;padding-top:2px}
 .pad button{border-radius:14px;background:#26313f;border:1px solid #415066;font-size:32px;font-weight:800;color:#fff;min-height:48px}
 .pad button:active{transform:scale(.97);background:#344457}
@@ -88,37 +97,51 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .pad .k4{grid-column:span 4}
 .pad .k7{grid-column:span 8;background:var(--seven);border-color:#ff8a7e;font-size:38px}
 .pad .ku{grid-column:span 4;font-size:18px;background:#2a2f38;color:#ffd27a;border-color:#6b5a2e}
-.pad .pt{box-shadow:inset 0 0 0 3px #fff}
-.sheet{position:absolute;left:8px;right:8px;top:60px;z-index:20;background:#18212c;border:1px solid var(--gold);border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none}
+.pad .pt{box-shadow:inset 0 0 0 3px #fff;background:#3a4a5e}
+/* sheets */
+.scrim{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.45);display:none}
+.scrim.open{display:block}
+.sheet{position:absolute;left:8px;right:8px;top:60px;z-index:20;background:#18212c;border:1px solid var(--gold);border-radius:14px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none}
 .sheet.open{display:block}
-.sheet input[type=text],.sheet input[type=number]{width:100%;min-height:48px;border-radius:8px;border:1px solid var(--line);background:#0e141b;color:var(--text);font-size:18px;padding:0 10px}
-.sheet .sr{display:flex;gap:8px;align-items:center;margin-top:8px}
+.sheet input[type=text],.sheet input[type=number]{width:100%;min-height:48px;border-radius:9px;border:1px solid var(--line);background:#0e141b;color:var(--text);font-size:18px;padding:0 10px}
+.sheet .sr{display:flex;gap:8px;align-items:center;margin-top:10px}
+.sheet .sp{flex:1}
 .sheet label{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px;flex:1}
 .sheet label input{width:22px;height:22px}
-.sheet .sb{min-height:48px;border-radius:9px;padding:0 14px;font-weight:800;background:var(--gold);color:#1a1205}
-.sheet .sc{min-height:48px;border-radius:9px;padding:0 12px;background:var(--p3);font-weight:700}
+.sheet .sb{min-height:48px;border-radius:10px;padding:0 16px;font-weight:800;background:var(--gold);color:#1a1205}
+.sheet .sc{min-height:48px;border-radius:10px;padding:0 14px;background:var(--p3);font-weight:700}
+.sheet .danger{background:#3a1616;color:#ffb4b4;border:1px solid #8a3b3b}
 .sheet .msg{font-size:12px;color:var(--mut);margin-top:6px;min-height:14px}
-.sheet .hd{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--gold)}
+.sheet .hd{font-size:14px;font-weight:800;margin-bottom:8px;color:var(--gold)}
 .sheet .g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.sheet .g button{min-height:50px;border-radius:9px;background:var(--p3);font-size:18px;font-weight:800}
+.sheet .g button{min-height:50px;border-radius:10px;background:var(--p3);font-size:18px;font-weight:800}
 .sheet .g button.sel{background:#fff;color:#111}
 .banksheet .g{grid-template-columns:repeat(3,1fr)}
+.srow{display:flex;align-items:center;gap:10px;min-height:56px;border-top:1px solid #26313f;padding:4px 0}
+.srow>span{flex:1;font-size:15px;font-weight:700}
+.srow>span small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.tg{min-height:44px;min-width:96px;border-radius:22px;font-weight:900;font-size:15px;background:#3a1616;color:#ffb4b4;border:1px solid #8a3b3b}
+.tg.on{background:#16402a;color:#bfffd9;border-color:#2f9a62}
+.seg2{display:flex;gap:4px;background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:2px}
+.seg2 button{min-height:44px;min-width:64px;border-radius:10px;font-weight:800;font-size:16px;color:var(--mut)}
+.seg2 button.sel{background:var(--gold);color:#1a1205}
 .toast{position:absolute;left:50%;transform:translateX(-50%);top:60px;pointer-events:none;white-space:nowrap;border:1px solid var(--gold);background:#000d;padding:8px 14px;border-radius:20px;font-size:13px;display:none;z-index:30}
-@media (max-height:760px){.tile .n{font-size:22px}.ticker{height:26px}.ticker .r{height:22px}.next{min-height:50px}.sum{font-size:12px}}
+@media (max-height:760px){.tile{height:70px}.tile .n{font-size:26px;margin-top:4px}.status{min-height:46px}.pad{min-height:300px}}
+@media (max-width:370px){.chip b{font-size:18px}.chip small{font-size:12.5px}.tb{padding:0 6px}.tile .n{font-size:25px}.row button{font-size:14.5px}.status .l1{font-size:13.5px}}
 </style>
 </head><body>
 <div id="app">
   <div class="top">
-    <button class="money" id="bankBtn" aria-label="Edit bankroll"><small>BANK · TAP TO EDIT</small><b id="bank">$500</b></button>
-    <div class="money" style="pointer-events:none;padding:0 4px"><small>SESSION P/L</small><b id="pnl">$0</b></div>
-    <button class="puck" id="puckBtn" aria-label="Point puck"><small>POINT</small><b id="puck">OFF</b></button>
-    <button class="tbtn" id="loadBtn">Load<br>Rolls</button>
-    <button class="tbtn" id="resetBtn">Reset</button>
+    <button class="chip" id="bankBtn" aria-label="Bankroll (tap to change)"><b id="bank">$500</b><small id="pnl">$0</small></button>
+    <button class="puck" id="puckBtn" aria-label="Point puck"><small>PT</small><b id="puck">OFF</b></button>
+    <button class="tb" id="loadBtn" aria-label="Load rolls">Rolls <b id="hcInfo">0</b></button>
+    <button class="tb gear" id="setBtn" aria-label="Settings">&#9881;</button>
   </div>
+  <div class="scrim" id="scrim"></div>
   <div class="sheet" id="loadSheet">
-    <div class="hd">Seed hot/cold from past rolls (no betting)</div>
+    <div class="hd">Load past rolls (hot/cold only, no betting)</div>
     <input type="text" id="seedIn" inputmode="text" autocomplete="off" placeholder="e.g. 6 8 7 5 9 4 11 ...">
-    <div class="sr"><label><input type="checkbox" id="newestFirst"> Newest first</label><button class="sc" id="seedClose">Close</button><button class="sb" id="seedGo">Seed Hot/Cold</button></div>
+    <div class="sr"><label><input type="checkbox" id="newestFirst"> Newest first</label><button class="sc" id="seedClose">Close</button><button class="sb" id="seedGo">Load</button></div>
     <div class="msg" id="seedMsg"></div>
   </div>
   <div class="sheet" id="puckSheet">
@@ -131,13 +154,18 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
     <div class="sr"><input type="number" id="bankIn" inputmode="numeric" min="1" step="1" placeholder="Custom $"><button class="sc" id="bankClose">Close</button><button class="sb" id="bankSet">Set</button></div>
     <div class="msg" id="bankMsg"></div>
   </div>
-  <div class="hchead"><span>HOT/COLD</span><span class="legend"><i>12</i><i>24</i><i>36</i><i>All</i></span><span id="hcInfo"></span><span class="sp"></span><span id="sevens"></span></div>
+  <div class="sheet" id="setSheet">
+    <div class="hd">Settings</div>
+    <div class="srow"><span>Vig on lay wins<small>most machines charge 5%</small></span><button class="tg on" id="vigBtn">5% ON</button></div>
+    <div class="srow"><span>Lay on 4 / 10<small>5/9 lay $105 &middot; 6/8 lay $84</small></span><div class="seg2" id="laySeg"><button data-lay="140">$140</button><button data-lay="150">$150</button></div></div>
+    <div class="sr"><button class="sc danger" id="resetBtn">Reset session</button><span class="sp"></span><button class="sb" id="setDone">Done</button></div>
+  </div>
+  <div class="wbar"><div class="seg" id="winSeg"><button data-w="0">12</button><button data-w="1">24</button><button data-w="2">36</button><button data-w="3">All</button></div><span class="s7" id="sevens"><i>7</i><b>0</b></span></div>
   <div class="tiles" id="tiles"></div>
   <div class="ticker" id="ticker"></div>
-  <div class="row" id="modeRow"></div>
-  <div class="row" id="togRow"></div>
-  <div class="sum" id="sum"></div>
-  <div class="next" id="next"></div>
+  <div class="status" id="status"></div>
+  <div class="row" id="pressRow" hidden></div>
+  <div class="row" id="ctlRow"></div>
   <div class="pad" id="pad">
     <button class="k3" data-r="2">2</button><button class="k3" data-r="3">3</button><button class="k3" data-r="11">11</button><button class="k3" data-r="12">12</button>
     <button class="k4" data-r="4">4</button><button class="k4" data-r="5">5</button><button class="k4" data-r="6">6</button>
@@ -263,9 +291,9 @@ var ENG = (function () {
     for (var i = 0; i < N; i++) cnt[C2R[h[i]]]++;
     return { N: N, cnt: cnt };
   }
-  function hotcold(hist) {
+  function hotcold(hist, sel) {
     var ws = WINS.map(function (w) { return windowStats(hist, w); });
-    var prim = hist.length >= 24 ? 1 : 3; // last 24, or All if fewer than 24 rolls
+    var prim = sel >= 0 && sel < WINS.length ? sel : hist.length >= 24 ? 1 : 3; // chosen window, else last 24 (All if fewer than 24 rolls)
     var tiles = BOX.map(function (n) {
       var cells = ws.map(function (st, i) {
         var z = st.N >= 6 ? zstat(st.cnt[n], st.N, n) : 0;
@@ -315,23 +343,25 @@ if (typeof module !== "undefined") module.exports = ENG;
 (function () {
   "use strict";
   if (typeof document === "undefined") return;
-  var KEY = "craps.bubble.v1";
+  var KEY = "craps.bubble.v1", UIKEY = "craps.bubble.ui";
   var $ = function (id) { return document.getElementById(id); };
   var store;
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   try { var raw = lsGet(KEY); store = raw ? ENG.Store.load(raw) : new ENG.Store(); } catch (e) { store = new ENG.Store(); }
+  var win = lsGet(UIKEY); win = win === null || win === "" ? 1 : +win; if (!(win >= 0 && win <= 3)) win = 1; // hot/cold window: 0=12 1=24 2=36 3=All
   function save() { try { lsSet(KEY, store.serialize()); } catch (e) {} }
   var M = ENG.money, SG = ENG.sgn;
   function toast(t) { var el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = "none"; }, 1600); }
   function act(tok) { store.push(tok); save(); render(); }
+  function pnCls(x) { return x > 0.004 ? "pos" : x < -0.004 ? "neg" : ""; }
 
   function preload() {
     try {
       var pre = ENG.parseLocation(location.hash, location.search);
       if (!pre) return false;
       if (pre.rolls.length) { store.push(ENG.seedTok(pre.rolls)); save(); }
-      setTimeout(function () { toast("Seeded " + pre.rolls.length + " rolls" + (pre.bad ? " (ignored " + pre.bad + ")" : "")); }, 50);
+      setTimeout(function () { toast("Loaded " + pre.rolls.length + " rolls" + (pre.bad ? " (ignored " + pre.bad + ")" : "")); }, 50);
       try { history.replaceState(null, "", location.pathname); } catch (e) { try { location.hash = ""; } catch (e2) {} }
       return true;
     } catch (e) { return false; }
@@ -340,78 +370,73 @@ if (typeof module !== "undefined") module.exports = ENG;
   window.addEventListener("hashchange", function () { if (preload()) render(); });
 
   function cellCls(c) { return c.dim ? "dim" : c.lvl ? (c.hot ? "h" : "c") + c.lvl : ""; }
+  function lastLine(s) {
+    if (!s.last) return "Tap each roll on the keypad";
+    return "Last <b>" + s.last.n + "</b> <b class=\"" + pnCls(s.last.net) + "\">" + SG(s.last.net) + "</b> \u00b7 " + s.last.txt;
+  }
   function render() {
-    var s = store.cur, b = ENG.bets(s), hc = ENG.hotcold(s.hist), pnl = s.cash - s.bank0;
+    var s = store.cur, b = ENG.bets(s), hc = ENG.hotcold(s.hist, win), pnl = s.cash - s.bank0;
+    // top bar
     $("bank").textContent = M(s.cash);
-    var pe = $("pnl"); pe.textContent = SG(pnl); pe.className = pnl > 0.004 ? "pos" : pnl < -0.004 ? "neg" : "";
+    var pe = $("pnl"); pe.textContent = SG(pnl); pe.className = pnCls(pnl);
     $("puck").textContent = s.point ? String(s.point) : "OFF"; $("puckBtn").classList.toggle("on", !!s.point);
-    // hot/cold: 4 windows per tile
-    $("hcInfo").innerHTML = "<b>" + hc.N + "</b> rolls";
-    $("sevens").innerHTML = "7s <b>" + hc.sevens + "\u00d7</b> in " + (hc.primWin ? "last " + hc.primWin : "all");
+    $("hcInfo").textContent = String(hc.N);
+    // window bar + 7s
+    Array.prototype.forEach.call(document.querySelectorAll("#winSeg button"), function (el) { el.classList.toggle("sel", +el.getAttribute("data-w") === win); });
+    $("sevens").innerHTML = "<i>7</i><b>" + hc.sevens + "</b>";
+    // tiles: heat in selected window + 4 micro-bars (12 | 24 | 36 | All); tap = NO on that number
     $("tiles").innerHTML = hc.tiles.map(function (t) {
-      var cls = "tile" + (!t.dim && t.lvl ? (t.hot ? " h" : " c") + t.lvl : "") + (hc.coldest === t.n ? " coldest" : "") + (s.mode === "A" && s.avoid === t.n ? " av" : "");
-      var cells = '<div class="cells">' + t.cells.map(function (c) { return '<span class="' + cellCls(c) + '" data-w="' + c.win + '" data-z="' + c.z.toFixed(2) + '" title="' + (c.win || "All") + ": " + c.k + "\u00d7 in " + c.N + '"></span>'; }).join("") + "</div>";
-      return '<div class="' + cls + '" data-n="' + t.n + '" data-z="' + t.z.toFixed(2) + '">' + (hc.coldest === t.n ? '<span class="snow">\u2744</span>' : "") + '<div class="n">' + t.n + '</div><div class="lb">' + (hc.coldest === t.n ? "COLDEST" : t.word) + "</div>" + cells + '<div class="ct">' + t.k + "\u00d7 in " + t.N + "</div></div>";
+      var isAv = s.avoid === t.n, cold = hc.coldest === t.n;
+      var cls = "tile" + (!t.dim && t.lvl ? (t.hot ? " h" : " c") + t.lvl : "") + (cold ? " coldest" : "") + (isAv ? (s.mode === "A" ? " av" : " av2") : "");
+      var cells = '<span class="cells">' + t.cells.map(function (c, i) { return '<span class="' + cellCls(c) + (i === win ? " sel" : "") + '" data-w="' + c.win + '" data-z="' + c.z.toFixed(2) + '"></span>'; }).join("") + "</span>";
+      return '<button class="' + cls + '" data-av="' + t.n + '" data-n="' + t.n + '" data-z="' + t.z.toFixed(2) + '" aria-label="NO ' + t.n + '">' +
+        (isAv && s.mode === "A" ? '<span class="nb">NO</span>' : "") + (cold ? '<span class="snow">\u2744</span>' : "") + '<span class="n">' + t.n + "</span>" + cells + "</button>";
     }).join("");
-    // ticker
+    // ticker (newest left)
     var h = s.hist, last = h.slice(-18).split("").reverse(), liveStart = h.length - Math.min(s.nRolls, h.length);
     $("ticker").innerHTML = last.length ? last.map(function (c, i) {
       var n = ENG.C2R[c], idx = h.length - 1 - i;
       return '<div class="r' + (n === 7 ? " s7" : ENG.BOX.indexOf(n) >= 0 ? " box" : "") + (i === 0 ? " first" : "") + (idx < liveStart ? " sd" : "") + '">' + n + "</div>";
-    }).join("") : '<span class="empty">No rolls yet \u2014 tap the keypad or Load Rolls</span>';
-    // strategy rows
-    var mr = $("modeRow"), tr = $("togRow"), hot3 = s.mode === "A" && s.hits >= 3;
-    var vigBtn = '<button class="vig' + (s.vig ? "" : " offv") + '" id="vigBtn">Vig<small>' + (s.vig ? "5% ON" : "OFF") + "</small></button>";
-    var offBtn = '<button class="boff' + (s.off ? " on" : "") + '" id="offBtn">' + (s.off ? "BETS OFF<small>tap \u2192 ON</small>" : "Bets ON<small>tap \u2192 OFF</small>") + "</button>";
+    }).join("") : '<span class="empty">No rolls yet \u2014 tap the keypad, or Rolls to load past rolls</span>';
+    // action rows
+    var pr = $("pressRow"), cr = $("ctlRow"), hot3 = s.mode === "A" && s.hits >= 3;
+    var offBtn = '<button class="boff' + (s.off ? " on" : "") + '" id="offBtn">' + (s.off ? "BETS OFF" : "BETS ON") + "</button>";
     if (s.mode === "A") {
-      var is410 = s.avoid === 4 || s.avoid === 10;
-      mr.innerHTML = ENG.BOX.map(function (n) { return '<button data-av="' + n + '" class="' + (s.avoid === n ? "sel" : "") + '">NO ' + n + "</button>"; }).join("");
-      tr.innerHTML = '<button id="layBtn"' + (is410 ? "" : " disabled") + ">Lay " + M(ENG.layFor(s.avoid, s.lay410)) + "<small>" + (is410 ? "140/150" : "fixed") + "</small></button>" + vigBtn +
-        '<button id="x32" class="' + (hot3 ? "hot" : "") + '">\u2192 $32<small>across</small></button><button id="x64" class="' + (hot3 ? "hot" : "") + '">\u2192 $64<small>across</small></button>' + offBtn;
+      pr.hidden = true; pr.innerHTML = "";
+      var dots = '<span class="dots">' + [0, 1, 2].map(function (i) { return '<i class="' + (i < s.hits ? "on" : "") + '"></i>'; }).join("") + "</span>";
+      cr.innerHTML = '<button id="x32" class="prog' + (hot3 ? " hot" : "") + '">' + (hot3 ? "Drop \u2192 $32" : dots + "\u2192 $32") + '</button><button id="x64"' + (hot3 ? ' class="go"' : "") + ">$64</button>" + offBtn;
     } else {
       var any = b.placeTotal > 0 || ENG.BOX.some(function (n) { return s.ax[n] > 0; });
-      mr.innerHTML = [1, 2, 3, 5].map(function (v) { return '<button class="go" data-pa="' + v + '">+$' + v + "<small>each</small></button>"; }).join("") +
-        '<button id="halfBtn"' + (any ? "" : " disabled") + '>\u00bd\u00d7<small>half</small></button><button id="downBtn"' + (any ? "" : " disabled") + ">Down<small>take</small></button>";
-      tr.innerHTML = '<button id="backBtn">\u2190 NO ' + s.avoid + "<small>avoid</small></button>" + vigBtn +
-        '<button id="x32" class="' + (s.lvl === 32 ? "sel" : "") + '">$32<small>reset</small></button><button id="x64" class="' + (s.lvl === 64 ? "sel" : "") + '">$64<small>reset</small></button>' + offBtn;
+      pr.hidden = false;
+      pr.innerHTML = [1, 2, 3, 5].map(function (v) { return '<button class="go" data-pa="' + v + '">+$' + v + "</button>"; }).join("") +
+        '<button id="halfBtn"' + (any ? "" : " disabled") + ">\u00bd\u00d7</button><button id=\"downBtn\"" + (any ? "" : " disabled") + ">Down</button>";
+      cr.innerHTML = '<button class="back" id="backBtn">\u2190 NO ' + s.avoid + '</button><button id="x32" class="' + (s.lvl === 32 ? "sel" : "") + '">$32</button><button id="x64" class="' + (s.lvl === 64 ? "sel" : "") + '">$64</button>' + offBtn;
     }
-    // summary
-    var pl = ENG.BOX.filter(function (n) { return b.places[n]; }), working = s.point > 0 && !s.off;
-    var l1;
-    if (s.mode === "X") l1 = "<b>" + M(ENG.BOX.reduce(function (a, n) { return a + (s.ax[n] || 0); }, 0)) + " Across: " + ENG.acrossLabel(s) + "</b> <span style=\"opacity:.8\">(4-5-6-8-9-10)</span>" + (s.off ? " \u00b7 OFF" : working ? "" : " \u00b7 off on come-out");
-    else l1 = "On table <b>" + M(b.total) + "</b> \u00b7 " + (b.lay ? "Lay " + b.lay.n + " <b>" + M(b.lay.amt) + "</b> \u00b7 " : "") + "Places " + (pl.length ? pl.map(function (n) { return n + ":" + b.places[n]; }).join(" ") + (working ? "" : " (OFF)") : "none");
-    $("sum").innerHTML = '<div class="l2">' + l1 + "</div>" +
-      '<div class="l2" id="lastLine">' + (s.last ? "Last <b>" + s.last.n + "</b>: <b class=\"" + (s.last.net > 0.004 ? "pos" : s.last.net < -0.004 ? "neg" : "") + "\">" + SG(s.last.net) + "</b> \u00b7 " + s.last.txt : "Last roll: \u2014") + "</div>";
-    // NEXT banner
-    var nx = $("next"), cls = "next", html = "";
-    var avoidLbl = "NO-" + s.avoid, layAmt = ENG.layFor(s.avoid, s.lay410), plSum = s.avoid === 6 || s.avoid === 8 ? 52 : 54;
-    if (s.off) {
-      cls += " off";
-      html = '<div class="t">BETS OFF \u2014 rolls still tracked<small>no wins or losses \u00b7 puck still moves</small></div><button class="b1" id="nOn">Turn ON</button>';
-    } else if (b.short) {
-      cls += " warn";
-      html = '<div class="t">\u26a0 BANKROLL LOW: ' + M(s.cash) + " &lt; " + M(b.need) + "<small>" + (b.short === "lay" ? "Lay " + M(layAmt) + " only \u2014 places DOWN (never places without lay)" : "All bets DOWN \u2014 tap BANK to add cash") + "</small></div>";
-      if (s.mode === "X") html += '<button class="b2" id="nBack">\u2190 NO-' + s.avoid + "</button>";
-    } else if (s.mode === "A" && s.hits >= 3) {
-      cls += " win";
-      html = '<div class="t">' + s.hits + "/3 HITS \u2014 DROP TO $32 ACROSS<small>house money \u00b7 session " + SG(pnl) + "</small></div><button class=\"b1\" id=\"n32\">$32 Across</button><button class=\"b2\" id=\"n64\">$64</button>";
-    } else if (s.mode === "A") {
-      var tip = "";
-      var av = hc.tiles.filter(function (t) { return t.n === s.avoid; })[0], cd = hc.tiles.filter(function (t) { return t.n === hc.coldest; })[0];
-      if (cd && cd.n !== s.avoid && cd.z <= -1 && cd.z < av.z - 0.5) tip = '<button class="hint" id="nHint" data-av="' + cd.n + '">\u2744 ' + cd.n + " coldest<br>\u2192 NO " + cd.n + "</button>";
-      var w = ENG.layWin(s.avoid, layAmt), coNet = w - (s.vig ? ENG.vigOf(w) : 0);
-      if (!s.point) { cls += " co"; html = '<div class="t">COME-OUT: Places OFF \u00b7 Lay ' + M(layAmt) + " ON<small>" + avoidLbl + " \u00b7 Hits " + s.hits + "/3 \u00b7 7 pays " + SG(coNet) + "</small></div>"; }
-      else html = '<div class="t">NEXT: ' + avoidLbl + " (" + M(layAmt) + " lay + " + M(plSum) + " places)<small>Hits " + s.hits + "/3 \u00b7 point " + s.point + " \u00b7 7-out " + SG(ENG.sevenNet(s)) + "</small></div>";
-      html += tip;
+    // status strip (one place for the live state)
+    var st = $("status"), cls = "status", l1 = "", btn = "", working = s.point > 0 && !s.off;
+    var layAmt = ENG.layFor(s.avoid, s.lay410);
+    if (s.off) { cls += " off"; l1 = "BETS OFF \u00b7 tracking only"; btn = '<button id="nOn">Turn ON</button>'; }
+    else if (b.short) { cls += " warn"; l1 = "\u26a0 Low bankroll " + M(s.cash) + " &lt; " + M(b.need) + " \u00b7 " + (b.short === "lay" ? "lay only, places DOWN" : "all bets DOWN"); }
+    else if (s.mode === "A" && s.hits >= 3) { cls += " win"; l1 = s.hits + "/3 hits \u00b7 drop to $32 Across \u00b7 " + SG(pnl); }
+    else if (s.mode === "A") {
+      var w = ENG.layWin(s.avoid, layAmt), coNet = c2(w - (s.vig ? ENG.vigOf(w) : 0));
+      if (!s.point) { cls += " co"; l1 = "Come-out \u00b7 Lay " + s.avoid + " " + M(layAmt) + " ON \u00b7 7 pays " + SG(coNet); }
+      else l1 = "NO " + s.avoid + " \u00b7 " + M(layAmt) + " lay \u00b7 " + M(b.placeTotal) + " places \u00b7 7-out " + SG(ENG.sevenNet(s));
     } else {
       cls += " ax";
-      var tot = b.placeTotal;
-      html = '<div class="t">' + (!tot ? "ACROSS DOWN \u2014 tap $32 / $64" : (working ? "ACROSS " : "COME-OUT: Across OFF \u00b7 ") + M(tot) + " \u00b7 house money") + "<small>Across hits " + s.xhits + " \u00b7 session " + SG(pnl) + "</small></div><button class=\"b2\" id=\"nBack\">\u2190 NO-" + s.avoid + "</button>";
+      var tot = ENG.BOX.reduce(function (a, n) { return a + (s.ax[n] || 0); }, 0);
+      l1 = tot ? M(tot) + " Across (" + ENG.BOX.map(function (n) { return s.ax[n] || 0; }).join("\u00b7") + ")" + (working ? "" : " \u00b7 off on come-out") : "Across DOWN \u00b7 tap $32 or $64";
     }
-    nx.className = cls; nx.innerHTML = html;
+    st.className = cls;
+    st.innerHTML = '<div class="t"><div class="l1">' + l1 + '</div><div class="l2" id="lastLine">' + lastLine(s) + "</div></div>" + btn;
+    // keypad point marker
     Array.prototype.forEach.call(document.querySelectorAll(".pad button[data-r]"), function (el) { el.classList.toggle("pt", +el.getAttribute("data-r") === s.point); });
     $("undoBtn").style.opacity = store.log.length ? 1 : 0.45;
+    // settings sheet state
+    var vb = $("vigBtn"); vb.textContent = s.vig ? "5% ON" : "OFF"; vb.classList.toggle("on", !!s.vig);
+    Array.prototype.forEach.call(document.querySelectorAll("#laySeg button"), function (el) { el.classList.toggle("sel", +el.getAttribute("data-lay") === s.lay410); });
   }
+  function c2(x) { return Math.round(x * 100) / 100; }
 
   $("pad").addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
@@ -420,23 +445,22 @@ if (typeof module !== "undefined") module.exports = ENG;
   });
   function stratClick(e) {
     var t = e.target.closest("button"); if (!t || t.disabled) return; var s = store.cur;
-    if (t.hasAttribute("data-av")) { var n = +t.getAttribute("data-av"); if (n !== s.avoid || s.mode !== "A") act({ t: "A", v: n }); }
+    if (t.hasAttribute("data-av")) { var n = +t.getAttribute("data-av"); if (n !== s.avoid || s.mode !== "A") { act({ t: "A", v: n }); toast("NO " + n); } }
     else if (t.hasAttribute("data-pa")) { act({ t: "G", v: +t.getAttribute("data-pa") }); toast("+$" + t.getAttribute("data-pa") + " on every number"); }
     else if (t.id === "halfBtn") act({ t: "H" });
     else if (t.id === "downBtn") act({ t: "D" });
-    else if (t.id === "backBtn" || t.id === "nBack") act({ t: "B" });
-    else if (t.id === "layBtn") act({ t: "L", v: s.lay410 === 140 ? 150 : 140 });
-    else if (t.id === "vigBtn") act({ t: "V", v: !s.vig });
+    else if (t.id === "backBtn") act({ t: "B" });
     else if (t.id === "offBtn") act({ t: "O", v: !s.off });
     else if (t.id === "nOn") act({ t: "O", v: false });
-    else if (t.id === "x32" || t.id === "n32") act({ t: "X", v: 32 });
-    else if (t.id === "x64" || t.id === "n64") act({ t: "X", v: 64 });
-    else if (t.id === "nHint") act({ t: "A", v: +t.getAttribute("data-av") });
+    else if (t.id === "x32") act({ t: "X", v: 32 });
+    else if (t.id === "x64") act({ t: "X", v: 64 });
   }
-  $("modeRow").addEventListener("click", stratClick); $("togRow").addEventListener("click", stratClick); $("next").addEventListener("click", stratClick);
-  var sheets = ["loadSheet", "puckSheet", "bankSheet"];
-  function closeSheets() { sheets.forEach(function (id) { $(id).classList.remove("open"); }); $("loadBtn").classList.remove("open"); }
-  function toggleSheet(id) { var o = !$(id).classList.contains("open"); closeSheets(); if (o) $(id).classList.add("open"); return o; }
+  ["tiles", "pressRow", "ctlRow", "status"].forEach(function (id) { $(id).addEventListener("click", stratClick); });
+  $("winSeg").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; win = +t.getAttribute("data-w"); lsSet(UIKEY, String(win)); render(); });
+  var sheets = { loadSheet: "loadBtn", puckSheet: "puckBtn", bankSheet: "bankBtn", setSheet: "setBtn" };
+  function closeSheets() { Object.keys(sheets).forEach(function (id) { $(id).classList.remove("open"); $(sheets[id]).classList.remove("open"); }); $("scrim").classList.remove("open"); }
+  function toggleSheet(id) { var o = !$(id).classList.contains("open"); closeSheets(); if (o) { $(id).classList.add("open"); $(sheets[id]).classList.add("open"); $("scrim").classList.add("open"); } return o; }
+  $("scrim").addEventListener("click", closeSheets);
   $("bankBtn").addEventListener("click", function () {
     if (!toggleSheet("bankSheet")) return;
     var b0 = store.cur.bank0; $("bankMsg").textContent = "Now " + M(b0) + " start \u00b7 P/L " + SG(store.cur.cash - b0);
@@ -448,12 +472,12 @@ if (typeof module !== "undefined") module.exports = ENG;
   $("bankSet").addEventListener("click", function () { setBank(+String($("bankIn").value).replace(/[^0-9.]/g, "")); });
   $("bankIn").addEventListener("keydown", function (e) { if (e.key === "Enter") $("bankSet").click(); });
   $("bankClose").addEventListener("click", closeSheets);
-  $("loadBtn").addEventListener("click", function () { if (toggleSheet("loadSheet")) { $("loadBtn").classList.add("open"); $("seedMsg").textContent = ""; } });
+  $("loadBtn").addEventListener("click", function () { if (toggleSheet("loadSheet")) $("seedMsg").textContent = ""; });
   $("seedClose").addEventListener("click", closeSheets);
   $("seedGo").addEventListener("click", function () {
     var r = ENG.parseRolls($("seedIn").value, $("newestFirst").checked);
     if (!r.rolls.length) { $("seedMsg").textContent = "No valid rolls (2\u201312) found."; return; }
-    act(ENG.seedTok(r.rolls)); $("seedIn").value = ""; closeSheets(); toast("Seeded " + r.rolls.length + " rolls" + (r.bad ? " (ignored " + r.bad + ")" : "") + " \u2014 UNDO removes");
+    act(ENG.seedTok(r.rolls)); $("seedIn").value = ""; closeSheets(); toast("Loaded " + r.rolls.length + " rolls" + (r.bad ? " (ignored " + r.bad + ")" : "") + " \u2014 UNDO removes");
   });
   $("puckBtn").addEventListener("click", function () {
     if (!toggleSheet("puckSheet")) return;
@@ -461,6 +485,10 @@ if (typeof module !== "undefined") module.exports = ENG;
     $("puckGrid").innerHTML = [0, 4, 5, 6, 8, 9, 10].map(function (n) { return '<button data-k="' + n + '" class="' + (p === n ? "sel" : "") + '">' + (n || "OFF") + "</button>"; }).join("");
   });
   $("puckGrid").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; var n = +t.getAttribute("data-k"); closeSheets(); if (n !== store.cur.point) act({ t: "K", v: n }); });
+  $("setBtn").addEventListener("click", function () { toggleSheet("setSheet"); });
+  $("setDone").addEventListener("click", closeSheets);
+  $("vigBtn").addEventListener("click", function () { act({ t: "V", v: !store.cur.vig }); });
+  $("laySeg").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; var v = +t.getAttribute("data-lay"); if (v !== store.cur.lay410) act({ t: "L", v: v }); });
   $("resetBtn").addEventListener("click", function () {
     if (!window.confirm("Reset session? Clears rolls, hot/cold and P/L (keeps bankroll, NO and vig settings).")) return;
     var c = store.cur; store = new ENG.Store(ENG.init({ bank0: c.bank0, avoid: c.avoid, lay410: c.lay410, vig: c.vig })); save(); closeSheets(); render(); toast("New session");
