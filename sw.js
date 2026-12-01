@@ -1,6 +1,6 @@
 /* network-first so a new deploy shows up when online; cache keeps it usable offline */
-const CACHE = "craps-play-pages-v1";
-const ASSETS = ["./","index.html","roll-play.html","manifest.webmanifest","icon-192.png","icon-512.png"];
+const CACHE = "craps-play-pages-v2";
+const ASSETS = ["./","index.html","roll-play.html","bubble.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(ASSETS); }));
@@ -26,8 +26,8 @@ self.addEventListener("fetch", function (e) {
       }
       return res;
     }).catch(function () {
-      return caches.match(e.request).then(function (hit) {
-        return hit || caches.match("./index.html");
+      return caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
+        return hit || caches.match(/bubble\.html$/.test(url.pathname) ? "./bubble.html" : "./index.html");
       });
     })
   );

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f15"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Bubble Craps</title>
+<style>
+:root{--bg:#0b0f15;--p1:#141b24;--p2:#1c2632;--p3:#273343;--line:#334256;--text:#f1f5fa;--mut:#9fb0c4;--gold:#f0c060;--good:#2fd07a;--goodbg:#0f5a33;--bad:#ff5d5d;--badbg:#6a1717;--seven:#c8372b;
+--h1:#5c3a10;--h2:#934008;--h3:#c42412;--c1:#173c57;--c2:#1453a0;--c3:#1f6fff;--neu:#1e2834;
+--ui:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--ui);overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:520px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:6px;position:relative}
+.top{display:flex;gap:5px;align-items:stretch;flex:0 0 auto}
+.top button{min-height:46px;border-radius:10px;background:var(--p2);border:1px solid var(--line);padding:0 6px;font-weight:700}
+.money{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-width:0;line-height:1.1}
+.money small{font-size:10px;font-weight:700;color:var(--mut);letter-spacing:.05em}
+.money b{font-size:19px;white-space:nowrap}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.puck{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}
+.puck small{font-size:9px;color:var(--mut);letter-spacing:.06em}
+.puck b{font-size:18px}
+.puck.on{background:#f4f4f4 !important;color:#111;border-color:#fff !important}
+.puck.on small{color:#444}
+.tbtn{flex:0 0 auto;font-size:13px;min-width:48px}
+#loadBtn.open{background:var(--p3);border-color:var(--gold)}
+.hchead{display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12px;color:var(--mut)}
+.pill{min-height:44px;padding:0 12px;border-radius:22px;background:var(--p2);border:1px solid var(--line);font-weight:700;font-size:13px;color:var(--text)}
+.hchead .sp{flex:1}
+.hchead b{color:var(--text)}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;flex:0 0 auto}
+.tile{border-radius:10px;background:var(--neu);border:1px solid var(--line);padding:3px 2px 4px;text-align:center;position:relative;min-width:0}
+.tile .n{font-size:28px;font-weight:800;line-height:1.05}
+.tile .ce{font-size:13px;font-weight:700;white-space:nowrap}
+.tile .ce i{font-style:normal;color:inherit;opacity:.75;font-weight:600}
+.bar{height:6px;margin:3px 3px 2px;border-radius:3px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.bar::after{content:"";position:absolute;left:50%;top:-1px;bottom:-1px;width:1px;background:rgba(255,255,255,.5)}
+.bar span{position:absolute;top:0;bottom:0}
+.tile .tag{font-size:9px;font-weight:800;letter-spacing:.03em;height:11px;line-height:11px;white-space:nowrap}
+.tile.h1{background:var(--h1);border-color:#a8641e}.tile.h2{background:var(--h2);border-color:#e07a2a}.tile.h3{background:var(--h3);border-color:#ff7b5c}
+.tile.c1{background:var(--c1);border-color:#3a7bb0}.tile.c2{background:var(--c2);border-color:#5aa0ff}.tile.c3{background:var(--c3);border-color:#bcd8ff}
+.tile.coldest{outline:2px solid #bfe3ff;outline-offset:-1px;box-shadow:0 0 10px rgba(120,190,255,.55)}
+.tile.av::before{content:"NO";position:absolute;top:2px;left:3px;font-size:8px;font-weight:800;color:var(--gold)}
+.ticker{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow:hidden;flex:0 0 auto;height:30px;align-items:center}
+.ticker .r{min-width:0;height:26px;border-radius:5px;background:var(--p2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut)}
+.ticker .r.box{color:var(--text)}
+.ticker .r.s7{background:var(--seven);color:#fff}
+.ticker .r.first{outline:2px solid var(--gold);color:#fff}
+.ticker .r.sd{opacity:.55}
+.ticker .empty{grid-column:1/-1;font-size:12px;color:var(--mut);white-space:nowrap}
+.row{display:flex;gap:4px;flex:0 0 auto}
+.row button{flex:1 1 0;min-height:44px;border-radius:9px;background:var(--p2);border:1px solid var(--line);font-weight:700;font-size:14px;min-width:0;padding:0 2px;white-space:nowrap}
+.row button.sel{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.row button.tog.sel{background:#2d4f78;color:#fff;border-color:#6fa8e8}
+.row button.go{background:var(--goodbg);border-color:var(--good);color:#fff}
+.row button.hot{background:var(--good);color:#04210f;border-color:#9ff5c4;animation:pulse 1.2s ease-in-out infinite}
+.row button:disabled{opacity:.38}
+.row button small{display:block;font-size:10px;font-weight:600;opacity:.85;line-height:1}
+@keyframes pulse{50%{box-shadow:0 0 0 3px rgba(47,208,122,.45)}}
+.sum{flex:0 0 auto;font-size:12.5px;line-height:1.35;color:var(--mut);padding:0 2px}
+.sum b{color:var(--text)}
+.sum .l2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.next{flex:0 0 auto;display:flex;align-items:center;gap:6px;border-radius:12px;padding:6px 8px;min-height:56px;background:#1b2a3c;border:2px solid #3f6a99}
+.next .t{flex:1 1 auto;min-width:0;font-size:15px;font-weight:800;line-height:1.2}
+.next .t small{display:block;font-size:12px;font-weight:600;color:#cfe3f7;margin-top:1px}
+.next.co{background:#2b2615;border-color:#a88a3a}
+.next.win{background:var(--goodbg);border-color:var(--good)}
+.next.warn{background:var(--badbg);border-color:var(--bad)}
+.next.ax{background:#23183a;border-color:#8c6bd6}
+.next button{flex:0 0 auto;min-height:44px;min-width:64px;border-radius:9px;font-weight:800;font-size:14px;padding:0 8px}
+.next .b1{background:#fff;color:#063b1f}.next .b2{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.5)}
+.next .hint{background:var(--c2);color:#fff;border:1px solid #9cc8ff;font-size:12px;min-width:0;padding:0 7px}
+.pad{flex:1 1 auto;min-height:38vh;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:.72fr 1fr 1fr 1fr;gap:7px;padding-top:2px}
+.pad button{border-radius:14px;background:#26313f;border:1px solid #415066;font-size:32px;font-weight:800;color:#fff;min-height:48px}
+.pad button:active{transform:scale(.97);background:#344457}
+.pad .k3{grid-column:span 3;font-size:24px;color:#c9d3df;background:#1d2631}
+.pad .k4{grid-column:span 4}
+.pad .k7{grid-column:span 8;background:var(--seven);border-color:#ff8a7e;font-size:38px}
+.pad .ku{grid-column:span 4;font-size:18px;background:#2a2f38;color:#ffd27a;border-color:#6b5a2e}
+.pad .pt{box-shadow:inset 0 0 0 3px #fff}
+.sheet{position:absolute;left:8px;right:8px;top:58px;z-index:20;background:#18212c;border:1px solid var(--gold);border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none}
+.sheet.open{display:block}
+.sheet input[type=text]{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line);background:#0e141b;color:var(--text);font-size:17px;padding:0 10px}
+.sheet .sr{display:flex;gap:8px;align-items:center;margin-top:8px}
+.sheet label{display:flex;align-items:center;gap:6px;font-size:14px;min-height:44px;flex:1}
+.sheet label input{width:22px;height:22px}
+.sheet .sb{min-height:46px;border-radius:9px;padding:0 14px;font-weight:800;background:var(--gold);color:#1a1205}
+.sheet .sc{min-height:46px;border-radius:9px;padding:0 12px;background:var(--p3);font-weight:700}
+.sheet .msg{font-size:12px;color:var(--mut);margin-top:6px;min-height:14px}
+.sheet .hd{font-size:13px;font-weight:700;margin-bottom:6px;color:var(--gold)}
+.pucksheet .g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.pucksheet .g button{min-height:50px;border-radius:9px;background:var(--p3);font-size:18px;font-weight:800}
+.pucksheet .g button.sel{background:#fff;color:#111}
+.toast{position:absolute;left:50%;transform:translateX(-50%);top:60px;pointer-events:none;white-space:nowrap;border:1px solid var(--gold);background:#000d;padding:8px 14px;border-radius:20px;font-size:13px;display:none;z-index:30}
+@media (max-height:760px){.tile .n{font-size:20px}.ticker{height:26px}.ticker .r{height:22px}.next{min-height:50px}.sum{font-size:12px}}
+</style>
+</head><body>
+<div id="app">
+  <div class="top">
+    <button class="money" id="bankBtn" aria-label="Bankroll"><small>BANK</small><b id="bank">$500</b></button>
+    <div class="money" style="pointer-events:none;padding:0 4px"><small>SESSION P/L</small><b id="pnl">$0</b></div>
+    <button class="puck" id="puckBtn" aria-label="Point puck"><small>POINT</small><b id="puck">OFF</b></button>
+    <button class="tbtn" id="loadBtn">Load<br>Rolls</button>
+    <button class="tbtn" id="resetBtn">Reset</button>
+  </div>
+  <div class="sheet" id="loadSheet">
+    <div class="hd">Seed hot/cold from past rolls (no betting)</div>
+    <input type="text" id="seedIn" inputmode="text" autocomplete="off" placeholder="e.g. 6 8 7 5 9 4 11 ...">
+    <div class="sr"><label><input type="checkbox" id="newestFirst"> Newest first</label><button class="sc" id="seedClose">Close</button><button class="sb" id="seedGo">Seed Hot/Cold</button></div>
+    <div class="msg" id="seedMsg"></div>
+  </div>
+  <div class="sheet pucksheet" id="puckSheet">
+    <div class="hd">Set point (joining mid-hand)</div>
+    <div class="g" id="puckGrid"></div>
+  </div>
+  <div class="hchead"><button class="pill" id="winBtn">Last 24 ▾</button><span id="hcInfo"></span><span class="sp"></span><span id="sevens"></span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="ticker" id="ticker"></div>
+  <div class="row" id="modeRow"></div>
+  <div class="row" id="togRow"></div>
+  <div class="sum" id="sum"></div>
+  <div class="next" id="next"></div>
+  <div class="pad" id="pad">
+    <button class="k3" data-r="2">2</button><button class="k3" data-r="3">3</button><button class="k3" data-r="11">11</button><button class="k3" data-r="12">12</button>
+    <button class="k4" data-r="4">4</button><button class="k4" data-r="5">5</button><button class="k4" data-r="6">6</button>
+    <button class="k4" data-r="8">8</button><button class="k4" data-r="9">9</button><button class="k4" data-r="10">10</button>
+    <button class="k7" data-r="7">7</button><button class="ku" id="undoBtn">UNDO</button>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+//ENGINE>
+var ENG = (function () {
+  "use strict";
+  var BOX = [4, 5, 6, 8, 9, 10];
+  var WAYS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
+  var R2C = { 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "T", 11: "E", 12: "W" };
+  var C2R = {}; Object.keys(R2C).forEach(function (k) { C2R[R2C[k]] = +k; });
+  var MAX_LOG = 200, MAX_HIST = 1200, MAX_SEED = 300, MAX_BYTES = 4600;
+  function c2(x) { return Math.round(x * 100) / 100; }
+  function fl(x) { return Math.floor(x * 100 + 1e-6) / 100; }
+  function placeWin(n, a) { return fl(a * (n === 4 || n === 10 ? 9 / 5 : n === 5 || n === 9 ? 7 / 5 : 7 / 6)); }
+  function layWin(n, a) { return fl(a * (n === 4 || n === 10 ? 1 / 2 : n === 5 || n === 9 ? 2 / 3 : 5 / 6)); }
+  function layFor(avoid, lay410) { return avoid === 4 || avoid === 10 ? lay410 : avoid === 5 || avoid === 9 ? 105 : 84; }
+  function unitOf(n, lvl) { var u = lvl === 64 ? 2 : 1; return (n === 6 || n === 8 ? 6 : 5) * u; }
+  function pressUnit(n) { return n === 6 || n === 8 ? 6 : 5; }
+  function init(o) {
+    o = o || {};
+    return { bank0: o.bank0 || 500, cash: o.bank0 || 500, avoid: o.avoid || 10, lay410: o.lay410 || 140, vig: !!o.vig, co: !!o.co,
+      mode: "A", lvl: 32, px: {}, point: 0, hits: 0, xhits: 0, lastHit: 0, last: null, hist: "", nRolls: 0 };
+  }
+  function clone(s) { var t = JSON.parse(JSON.stringify(s)); return t; }
+  function bets(s) {
+    var places = {}, lay = null, need = 0, short = "";
+    if (s.mode === "A") {
+      var la = layFor(s.avoid, s.lay410), ps = 0;
+      BOX.forEach(function (n) { if (n !== s.avoid) { places[n] = n === 6 || n === 8 ? 12 : 10; ps += places[n]; } });
+      need = la + ps;
+      if (s.cash + 1e-9 >= need) lay = { n: s.avoid, amt: la };
+      else if (s.cash + 1e-9 >= la) { lay = { n: s.avoid, amt: la }; places = {}; short = "lay"; }
+      else { places = {}; short = "none"; }
+    } else {
+      BOX.forEach(function (n) { places[n] = unitOf(n, s.lvl) + (s.px[n] || 0) * pressUnit(n); need += places[n]; });
+      if (s.cash + 1e-9 < need) { places = {}; short = "none"; }
+    }
+    var pt = 0; BOX.forEach(function (n) { if (places[n]) pt += places[n]; });
+    return { places: places, lay: lay, need: need, short: short, placeTotal: pt, total: pt + (lay ? lay.amt : 0) };
+  }
+  function money(x) { var a = Math.abs(c2(x)); var s = a % 1 ? a.toFixed(2) : String(a); return (x < -0.004 ? "\u2212$" : "$") + s; }
+  function sgn(x) { return (x > 0.004 ? "+" : "") + money(x); }
+  function roll(s, n) {
+    var b = bets(s), working = s.point > 0 || s.co, net = 0, parts = [], ev = "";
+    if (n === 7) {
+      if (b.lay) { var w = layWin(b.lay.n, b.lay.amt), v = s.vig ? c2(w * 0.05) : 0; net += w - v; parts.push("Lay " + b.lay.n + " +" + money(w) + (v ? " (vig " + money(v) + ")" : "")); }
+      if (working && b.placeTotal) { net -= b.placeTotal; parts.push("places \u2212" + money(b.placeTotal).replace("\u2212", "")); }
+      ev = s.point ? "Seven-out" : "Come-out 7";
+      s.point = 0; s.lastHit = 0;
+      if (s.mode === "A" && net > 0.004) s.hits++;
+    } else if (BOX.indexOf(n) >= 0) {
+      if (b.lay && b.lay.n === n) { net -= b.lay.amt; parts.push("Lay " + n + " lost \u2212" + money(b.lay.amt).replace("\u2212", "")); if (s.mode === "A") s.hits = 0; }
+      if (working && b.places[n]) { var pw = placeWin(n, b.places[n]); net += pw; parts.push("Place " + n + " +" + money(pw)); s.lastHit = n; if (s.mode === "A") s.hits++; else s.xhits++; }
+      if (!s.point) { s.point = n; ev = "Point " + n; } else if (s.point === n) { s.point = 0; ev = "Hit point " + n; }
+    } else { ev = "No action"; }
+    net = c2(net); s.cash = c2(s.cash + net);
+    s.last = { n: n, net: net, txt: [ev].concat(parts).filter(Boolean).join(" \u00b7 ") };
+    s.hist += R2C[n]; s.nRolls++;
+    if (s.hist.length > MAX_HIST) s.hist = s.hist.slice(-MAX_HIST);
+    return s;
+  }
+  function apply(s, tok) {
+    s = clone(s);
+    if (typeof tok === "number") return roll(s, tok);
+    var t = tok.t, v = tok.v;
+    if (t === "A") { s.mode = "A"; s.avoid = v; s.hits = 0; }
+    else if (t === "L") s.lay410 = v;
+    else if (t === "V") s.vig = !!v;
+    else if (t === "C") s.co = !!v;
+    else if (t === "X") { s.mode = "X"; s.lvl = v; s.px = {}; s.hits = 0; s.xhits = 0; }
+    else if (t === "P") { if (s.mode === "X" && s.lastHit) s.px[s.lastHit] = (s.px[s.lastHit] || 0) + 1; }
+    else if (t === "B") { s.mode = "A"; s.hits = 0; s.px = {}; }
+    else if (t === "K") s.point = v;
+    else if (t === "M") { s.cash = c2(s.cash + v - s.bank0); s.bank0 = v; }
+    else if (t === "S") { s.hist = (v + s.hist).slice(-MAX_HIST); }
+    return s;
+  }
+  function tokStr(tok) { if (typeof tok === "number") return R2C[tok]; return "(" + tok.t + (tok.v === undefined ? "" : (tok.v === true ? 1 : tok.v === false ? 0 : tok.v)) + ")"; }
+  function parseLog(str) {
+    var out = [], re = /\(([A-Z])([^)]*)\)|([2-9TEW])/g, m;
+    while ((m = re.exec(str || ""))) {
+      if (m[3]) out.push(C2R[m[3]]);
+      else { var t = m[1], raw = m[2], v = raw === "" ? undefined : t === "S" ? raw.replace(/[^2-9TEW]/g, "") : +raw; if (t === "V" || t === "C") v = !!v; out.push({ t: t, v: v }); }
+    }
+    return out;
+  }
+  function parseRolls(text, newestFirst) {
+    var parts = String(text || "").split(/[\s,;|/]+/).filter(Boolean), rolls = [], bad = 0;
+    parts.forEach(function (p) { var n = +p; if (/^\d{1,2}$/.test(p) && n >= 2 && n <= 12) rolls.push(n); else bad++; });
+    if (newestFirst) rolls.reverse();
+    if (rolls.length > MAX_SEED) { bad += 0; rolls = rolls.slice(-MAX_SEED); }
+    return { rolls: rolls, bad: bad };
+  }
+  function seedTok(rolls) { return { t: "S", v: rolls.map(function (n) { return R2C[n]; }).join("") }; }
+  function parseLocation(hash, search) {
+    var src = null;
+    [String(hash || "").replace(/^#/, ""), String(search || "").replace(/^\?/, "")].forEach(function (q) {
+      if (src) return;
+      var m = /(?:^|&)rolls=([^&]*)/.exec(q);
+      if (m) { var nf = /(?:^|&)(?:newest|nf)=(1|true|yes)(?:&|$)/.test(q); src = parseRolls(decodeURIComponent(m[1].replace(/\+/g, " ")), nf); }
+    });
+    return src;
+  }
+  function hotcold(hist, win) {
+    var h = win ? hist.slice(-win) : hist, N = h.length, cnt = { 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
+    for (var i = 0; i < N; i++) cnt[C2R[h[i]]]++;
+    var tiles = BOX.map(function (n) {
+      var p = WAYS[n] / 36, e = N * p, sd = Math.sqrt(N * p * (1 - p)), z = sd ? (cnt[n] - e) / sd : 0;
+      var a = Math.abs(z), lvl = a < 1 ? 0 : a < 2 ? 1 : a < 3 ? 2 : 3;
+      return { n: n, c: cnt[n], e: e, z: z, lvl: lvl, hot: z > 0 };
+    });
+    var coldest = 0;
+    if (N >= 6) { var mn = Infinity; tiles.forEach(function (t) { if (t.z < mn - 1e-9) { mn = t.z; coldest = t.n; } }); }
+    return { N: N, tiles: tiles, coldest: coldest, sevens: cnt[7], e7: N / 6 };
+  }
+  // Store: base snapshot + recent token log (undo window). Folds oldest tokens into base.
+  function Store(base) { this.base = base || init(); this.log = []; this.cur = this.base; }
+  Store.prototype.push = function (tok) { this.log.push(tok); this.cur = apply(this.cur, tok); this.fold(); return this.cur; };
+  Store.prototype.undo = function () { if (!this.log.length) return false; this.log.pop(); this.replay(); return true; };
+  Store.prototype.replay = function () { var s = this.base; this.log.forEach(function (t) { s = apply(s, t); }); this.cur = s; };
+  Store.prototype.fold = function () {
+    while (this.log.length > MAX_LOG || (this.log.length && this.bytes() > MAX_BYTES)) { this.base = apply(this.base, this.log.shift()); }
+    while (this.bytes() > MAX_BYTES && this.base.hist.length > 50) { this.base.hist = this.base.hist.slice(Math.ceil(this.base.hist.length * 0.1)); this.replay(); }
+  };
+  Store.prototype.serialize = function () {
+    var b = this.base;
+    var o = { v: 1, b: { b0: b.bank0, c: b.cash, a: b.avoid, l: b.lay410, g: b.vig ? 1 : 0, o: b.co ? 1 : 0, m: b.mode, x: b.lvl, p: b.px, k: b.point, h: b.hits, xh: b.xhits, lh: b.lastHit, la: b.last, hs: b.hist, nr: b.nRolls },
+      l: this.log.map(tokStr).join("") };
+    return JSON.stringify(o);
+  };
+  Store.prototype.bytes = function () { return this.serialize().length; };
+  Store.load = function (str) {
+    var o = JSON.parse(str), b = o.b, s = init({ bank0: b.b0 });
+    s.cash = +b.c; s.avoid = b.a; s.lay410 = b.l; s.vig = !!b.g; s.co = !!b.o; s.mode = b.m === "X" ? "X" : "A"; s.lvl = b.x === 64 ? 64 : 32; s.px = b.p || {};
+    s.point = b.k || 0; s.hits = b.h || 0; s.xhits = b.xh || 0; s.lastHit = b.lh || 0; s.last = b.la || null; s.hist = String(b.hs || "").replace(/[^2-9TEW]/g, ""); s.nRolls = b.nr || 0;
+    if (!isFinite(s.cash) || BOX.indexOf(s.avoid) < 0) throw new Error("bad");
+    var st = new Store(s); st.log = parseLog(o.l); st.replay(); return st;
+  };
+  return { BOX: BOX, WAYS: WAYS, R2C: R2C, C2R: C2R, init: init, bets: bets, apply: apply, placeWin: placeWin, layWin: layWin, layFor: layFor,
+    parseRolls: parseRolls, parseLocation: parseLocation, seedTok: seedTok, hotcold: hotcold, Store: Store, tokStr: tokStr, parseLog: parseLog, money: money, sgn: sgn, MAX_LOG: MAX_LOG };
+})();
+if (typeof module !== "undefined") module.exports = ENG;
+//<ENGINE
+</script>
+<script>
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  var KEY = "craps.bubble.v1", UKEY = "craps.bubble.v1.ui";
+  var $ = function (id) { return document.getElementById(id); };
+  var store, ui = { win: 24 };
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  try { var u = JSON.parse(lsGet(UKEY) || "null"); if (u && [12, 24, 36, 0].indexOf(u.win) >= 0) ui.win = u.win; } catch (e) {}
+  try { var raw = lsGet(KEY); store = raw ? ENG.Store.load(raw) : new ENG.Store(); } catch (e) { store = new ENG.Store(); }
+  function save() { try { lsSet(KEY, store.serialize()); } catch (e) {} }
+  var M = ENG.money, SG = ENG.sgn;
+  function toast(t) { var el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = "none"; }, 1600); }
+  function act(tok) { store.push(tok); save(); render(); }
+
+  // preload from #rolls= / ?rolls= (on load and when a new #rolls link is opened in an open tab)
+  function preload() {
+    try {
+      var pre = ENG.parseLocation(location.hash, location.search);
+      if (!pre) return false;
+      if (pre.rolls.length) { store.push(ENG.seedTok(pre.rolls)); save(); }
+      setTimeout(function () { toast("Seeded " + pre.rolls.length + " rolls" + (pre.bad ? " (ignored " + pre.bad + ")" : "")); }, 50);
+      try { history.replaceState(null, "", location.pathname); } catch (e) { try { location.hash = ""; } catch (e2) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+  preload();
+  window.addEventListener("hashchange", function () { if (preload()) render(); });
+
+  function hcState() { return ENG.hotcold(store.cur.hist, ui.win); }
+  function render() {
+    var s = store.cur, b = ENG.bets(s), hc = hcState(), pnl = s.cash - s.bank0;
+    $("bank").textContent = M(s.cash);
+    var pe = $("pnl"); pe.textContent = SG(pnl); pe.className = pnl > 0.004 ? "pos" : pnl < -0.004 ? "neg" : "";
+    $("puck").textContent = s.point ? String(s.point) : "OFF"; $("puckBtn").classList.toggle("on", !!s.point);
+    // hot/cold
+    $("winBtn").textContent = (ui.win ? "Last " + ui.win : "All") + " \u25be";
+    $("hcInfo").innerHTML = "<b>" + hc.N + "</b> rolls";
+    $("sevens").innerHTML = "7s <b>" + hc.sevens + "</b>/" + hc.e7.toFixed(1);
+    $("tiles").innerHTML = hc.tiles.map(function (t) {
+      var cls = "tile" + (t.lvl ? (t.hot ? " h" : " c") + t.lvl : "") + (hc.coldest === t.n ? " coldest" : "") + (s.mode === "A" && s.avoid === t.n ? " av" : "");
+      var w = Math.min(Math.abs(t.z), 3) / 3 * 50, col = t.z > 0 ? "#ffb15a" : "#8cc8ff";
+      var bar = '<div class="bar"><span style="' + (t.z > 0 ? "left:50%" : "right:50%") + ";width:" + w.toFixed(1) + "%;background:" + col + '"></span></div>';
+      var tag = hc.coldest === t.n ? "\u2744 COLDEST" : t.lvl >= 1 ? (t.hot ? (t.lvl >= 3 ? "\ud83d\udd25 V.HOT" : "HOT") : (t.lvl >= 3 ? "V.COLD" : "COLD")) : "";
+      return '<div class="' + cls + '" data-n="' + t.n + '" data-z="' + t.z.toFixed(2) + '"><div class="n">' + t.n + '</div><div class="ce">' + t.c + "<i>/" + t.e.toFixed(1) + "</i></div>" + bar + '<div class="tag">' + tag + "</div></div>";
+    }).join("");
+    // ticker
+    var h = s.hist, last = h.slice(-18).split("").reverse(), liveStart = h.length - Math.min(s.nRolls, h.length);
+    $("ticker").innerHTML = last.length ? last.map(function (c, i) {
+      var n = ENG.C2R[c], idx = h.length - 1 - i;
+      return '<div class="r' + (n === 7 ? " s7" : ENG.BOX.indexOf(n) >= 0 ? " box" : "") + (i === 0 ? " first" : "") + (idx < liveStart ? " sd" : "") + '">' + n + "</div>";
+    }).join("") : '<span class="empty">No rolls yet \u2014 tap the keypad or Load Rolls</span>';
+    // mode row
+    var mr = $("modeRow"), tr = $("togRow");
+    if (s.mode === "A") {
+      mr.innerHTML = ENG.BOX.map(function (n) { return '<button data-av="' + n + '" class="' + (s.avoid === n ? "sel" : "") + '">NO ' + n + "</button>"; }).join("");
+    } else {
+      var can = !!s.lastHit;
+      mr.innerHTML = '<button id="backBtn">\u2190 NO ' + s.avoid + '</button><button id="pressBtn" class="go"' + (can ? "" : " disabled") + ">+1u Press" + (can ? " " + s.lastHit : "") + "<small>" + (can ? "+" + M(s.lastHit === 6 || s.lastHit === 8 ? 6 : 5) : "needs a hit") + "</small></button>";
+    }
+    var is410 = s.avoid === 4 || s.avoid === 10, hot3 = s.mode === "A" && s.hits >= 3;
+    tr.innerHTML =
+      (s.mode === "A" ? '<button id="layBtn"' + (is410 ? "" : " disabled") + ">Lay " + M(ENG.layFor(s.avoid, s.lay410)) + "<small>" + (is410 ? "tap 140/150" : "fixed") + "</small></button>" : "") +
+      '<button class="tog' + (s.vig ? " sel" : "") + '" id="vigBtn">5% Vig<small>' + (s.vig ? "ON" : "OFF") + "</small></button>" +
+      '<button class="tog' + (s.co ? " sel" : "") + '" id="coBtn">CO Work<small>' + (s.co ? "ON" : "OFF") + "</small></button>" +
+      '<button id="x32" class="' + (hot3 ? "hot" : s.mode === "X" && s.lvl === 32 ? "sel" : "") + '">' + (s.mode === "X" ? "Reset" : "\u2192") + " $32<small>across</small></button>" +
+      '<button id="x64" class="' + (hot3 ? "hot" : s.mode === "X" && s.lvl === 64 ? "sel" : "") + '">' + (s.mode === "X" ? "Reset" : "\u2192") + " $64<small>across</small></button>";
+    // summary
+    var working = s.point > 0 || s.co, pl = ENG.BOX.filter(function (n) { return b.places[n]; });
+    var plTxt = pl.length ? pl.map(function (n) { return n + ":" + b.places[n]; }).join(" ") + (working ? "" : " (OFF)") : "none";
+    $("sum").innerHTML = '<div class="l2">On table <b>' + M(b.total) + "</b> \u00b7 " + (b.lay ? "Lay " + b.lay.n + " <b>" + M(b.lay.amt) + "</b> \u00b7 " : "") + "Places " + plTxt + "</div>" +
+      '<div class="l2" id="lastLine">' + (s.last ? "Last <b>" + s.last.n + "</b>: <b class=\"" + (s.last.net > 0.004 ? "pos" : s.last.net < -0.004 ? "neg" : "") + "\">" + SG(s.last.net) + "</b> \u00b7 " + s.last.txt : "Last roll: \u2014") + "</div>";
+    // NEXT banner
+    var nx = $("next"), cls = "next", html = "";
+    var avoidLbl = "NO-" + s.avoid, layAmt = ENG.layFor(s.avoid, s.lay410), plSum = s.avoid === 6 || s.avoid === 8 ? 52 : 54;
+    if (b.short) {
+      cls += " warn";
+      html = '<div class="t">\u26a0 BANKROLL LOW: ' + M(s.cash) + " < " + M(b.need) + "<small>" + (b.short === "lay" ? "Lay " + M(layAmt) + " only \u2014 places DOWN (never places without lay)" : "All bets DOWN \u2014 add cash (tap BANK) or reset") + "</small></div>";
+      if (s.mode === "X") html += '<button class="b2" id="nBack">\u2190 NO-' + s.avoid + "</button>";
+    } else if (s.mode === "A" && s.hits >= 3) {
+      cls += " win";
+      html = '<div class="t">' + s.hits + "/3 HITS \u2014 DROP TO $32 ACROSS<small>house money \u00b7 session " + SG(pnl) + "</small></div><button class=\"b1\" id=\"n32\">$32 Across</button><button class=\"b2\" id=\"n64\">$64</button>";
+    } else if (s.mode === "A") {
+      var tip = "";
+      var av = hc.tiles.filter(function (t) { return t.n === s.avoid; })[0], cd = hc.tiles.filter(function (t) { return t.n === hc.coldest; })[0];
+      if (cd && cd.n !== s.avoid && cd.z <= -1 && cd.z < av.z - 0.5) tip = '<button class="hint" id="nHint" data-av="' + cd.n + '">\u2744 ' + cd.n + " coldest<br>\u2192 NO " + cd.n + "</button>";
+      if (!s.point && !s.co) { cls += " co"; html = '<div class="t">COME-OUT: Places OFF \u00b7 Lay ' + M(layAmt) + " ON<small>" + avoidLbl + " \u00b7 Hits " + s.hits + "/3 \u00b7 7 pays " + SG(ENG.layWin(s.avoid, layAmt) - (s.vig ? Math.round(ENG.layWin(s.avoid, layAmt) * 5) / 100 : 0)) + "</small></div>"; }
+      else html = '<div class="t">NEXT: ' + avoidLbl + " (" + M(layAmt) + " lay + " + M(plSum) + " places)<small>Hits " + s.hits + "/3" + (s.point ? " \u00b7 point " + s.point : " \u00b7 CO working") + "</small></div>";
+      html += tip;
+    } else {
+      cls += " ax";
+      html = '<div class="t">' + (working ? "ACROSS " : "COME-OUT: Across OFF \u00b7 ") + M(b.placeTotal) + " \u00b7 house money<small>Across hits " + s.xhits + " \u00b7 session " + SG(pnl) + "</small></div><button class=\"b2\" id=\"nBack\">\u2190 NO-" + s.avoid + "</button>";
+    }
+    nx.className = cls; nx.innerHTML = html;
+    // keypad point marker
+    Array.prototype.forEach.call(document.querySelectorAll(".pad button[data-r]"), function (el) { el.classList.toggle("pt", +el.getAttribute("data-r") === s.point); });
+    $("undoBtn").disabled = !store.log.length;
+    $("undoBtn").style.opacity = store.log.length ? 1 : 0.45;
+  }
+
+  // events
+  $("pad").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "undoBtn") { if (store.undo()) { save(); render(); toast("Undone"); } return; }
+    var r = +t.getAttribute("data-r"); if (r) act(r);
+  });
+  $("modeRow").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t || t.disabled) return;
+    if (t.hasAttribute("data-av")) { var n = +t.getAttribute("data-av"); if (n !== store.cur.avoid) act({ t: "A", v: n }); }
+    else if (t.id === "backBtn") act({ t: "B" });
+    else if (t.id === "pressBtn") act({ t: "P" });
+  });
+  $("togRow").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t || t.disabled) return; var s = store.cur;
+    if (t.id === "layBtn") act({ t: "L", v: s.lay410 === 140 ? 150 : 140 });
+    else if (t.id === "vigBtn") act({ t: "V", v: !s.vig });
+    else if (t.id === "coBtn") act({ t: "C", v: !s.co });
+    else if (t.id === "x32") act({ t: "X", v: 32 });
+    else if (t.id === "x64") act({ t: "X", v: 64 });
+  });
+  $("next").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "n32") act({ t: "X", v: 32 }); else if (t.id === "n64") act({ t: "X", v: 64 });
+    else if (t.id === "nBack") act({ t: "B" });
+    else if (t.id === "nHint") act({ t: "A", v: +t.getAttribute("data-av") });
+  });
+  $("winBtn").addEventListener("click", function () { var o = [12, 24, 36, 0]; ui.win = o[(o.indexOf(ui.win) + 1) % 4]; lsSet(UKEY, JSON.stringify(ui)); render(); });
+  $("bankBtn").addEventListener("click", function () {
+    var b0 = store.cur.bank0, nv;
+    if (b0 === 500) nv = 600;
+    else if (b0 === 600) { var p = window.prompt("Starting bankroll ($):", "700"); if (p === null) return; nv = Math.round(+String(p).replace(/[^0-9.]/g, "")); if (!(nv > 0 && nv < 1e6)) return; }
+    else nv = 500;
+    act({ t: "M", v: nv }); toast("Starting bankroll " + M(nv));
+  });
+  function closeSheets() { $("loadSheet").classList.remove("open"); $("puckSheet").classList.remove("open"); $("loadBtn").classList.remove("open"); }
+  $("loadBtn").addEventListener("click", function () { var o = !$("loadSheet").classList.contains("open"); closeSheets(); if (o) { $("loadSheet").classList.add("open"); $("loadBtn").classList.add("open"); $("seedMsg").textContent = ""; } });
+  $("seedClose").addEventListener("click", closeSheets);
+  $("seedGo").addEventListener("click", function () {
+    var r = ENG.parseRolls($("seedIn").value, $("newestFirst").checked);
+    if (!r.rolls.length) { $("seedMsg").textContent = "No valid rolls (2\u201312) found."; return; }
+    act(ENG.seedTok(r.rolls)); $("seedIn").value = ""; closeSheets(); toast("Seeded " + r.rolls.length + " rolls" + (r.bad ? " (ignored " + r.bad + ")" : "") + " \u2014 UNDO removes");
+  });
+  $("puckBtn").addEventListener("click", function () {
+    var o = !$("puckSheet").classList.contains("open"); closeSheets(); if (!o) return;
+    var p = store.cur.point;
+    $("puckGrid").innerHTML = [0, 4, 5, 6, 8, 9, 10].map(function (n) { return '<button data-k="' + n + '" class="' + (p === n ? "sel" : "") + '">' + (n || "OFF") + "</button>"; }).join("");
+    $("puckSheet").classList.add("open");
+  });
+  $("puckGrid").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; var n = +t.getAttribute("data-k"); closeSheets(); if (n !== store.cur.point) act({ t: "K", v: n }); });
+  $("resetBtn").addEventListener("click", function () {
+    if (!window.confirm("Reset session? Clears rolls, hot/cold and P/L (keeps bankroll & NO setting).")) return;
+    var c = store.cur; store = new ENG.Store(ENG.init({ bank0: c.bank0, avoid: c.avoid, lay410: c.lay410, vig: c.vig, co: c.co })); save(); closeSheets(); render(); toast("New session");
+  });
+  render();
+  if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+})();
+</script>
+</body></html>
