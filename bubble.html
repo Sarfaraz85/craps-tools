@@ -34,34 +34,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .chip.stack{flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:0 10px}
 .chip.stack b{line-height:1.05;font-size:19px}.chip.stack small{font-size:12px;line-height:1.15}
 .gear{flex:0 0 48px;font-size:22px !important;justify-content:center;padding:0}
-/* window bar */
-.wbar{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.seg{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);background:var(--p1);border:1px solid var(--line);border-radius:11px;padding:2px;gap:2px}
-.seg button{min-height:44px;border-radius:9px;font-size:15px;font-weight:800;color:var(--mut)}
-.seg button.sel{background:var(--p3);color:#fff;box-shadow:inset 0 0 0 1.5px #8aa0b8}
-.s7{flex:0 0 auto;display:flex;align-items:center;gap:5px;height:44px;padding:0 10px;border-radius:11px;background:var(--p1);border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--mut)}
-.s7 i{font-style:normal;width:20px;height:20px;border-radius:5px;background:var(--seven);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.s7 b{color:#fff;font-size:17px}
-/* tiles = one-tap NO selector */
+/* tiles = one-tap NO selector; 6-layer heat strip is last 12·24·36·48·60·72 */
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;flex:0 0 auto}
 .tile{position:relative;min-width:0;height:84px;border-radius:12px;background:#1e2834;border:1.5px solid #3c4a5c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 4px 6px}
 .tile .n{font-size:32px;font-weight:800;line-height:1;margin-top:7px}
-.tile.h1{background:#3a2610;border-color:#a8641e}.tile.h2{background:#5c2a0a;border-color:#f08a3a}.tile.h3{background:#7c1a0e;border-color:#ff8a6a}
-.tile.c1{background:#132f45;border-color:#3a7bb0}.tile.c2{background:#0f3f7a;border-color:#5aa0ff}.tile.c3{background:#1452b4;border-color:#cfe6ff}
+.tile.ice{background:#0a2a32;border-color:#22d3ee}.tile.cold{background:#0f2744;border-color:#3b82f6}.tile.cool{background:#152033;border-color:#3a5a7a}
+.tile.warm{background:#2a1c0c;border-color:#b45309}.tile.hot{background:#3a1e0a;border-color:#f97316}.tile.blaze{background:#3a1212;border-color:#ef4444}
 .tile.av{outline:3px solid var(--gold);outline-offset:1px;box-shadow:0 0 12px rgba(245,184,46,.55)}
 .tile.av2{outline:2px dashed rgba(245,184,46,.6);outline-offset:1px}
 .tile .nb{position:absolute;top:-1px;left:-1px;background:var(--gold);color:#1a1205;font-size:10px;font-weight:900;padding:2px 5px 2px 4px;border-radius:11px 0 8px 0;letter-spacing:.03em}
 .tile .snow{position:absolute;top:2px;right:4px;font-size:13px;line-height:1}
-.cells{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;width:100%;background:rgba(0,0,0,.5);border-radius:5px;padding:2px}
-.cells span{height:11px;border-radius:2px;background:var(--neucell);opacity:.7}
-.cells span.sel{opacity:1;box-shadow:0 0 0 2px #fff}
-.cells span.dim{background:transparent;border:1px dashed #56657a;opacity:.6}
-.cells .h1{background:var(--h1)}.cells .h2{background:var(--h2)}.cells .h3{background:var(--h3)}
-.cells .c1{background:var(--c1)}.cells .c2{background:var(--c2)}.cells .c3{background:var(--c3)}
-.cells span.h1,.cells span.h2,.cells span.h3,.cells span.c1,.cells span.c2,.cells span.c3{opacity:.85}
-.cells span.sel{opacity:1}
-/* ticker */
-.ticker{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow:hidden;flex:0 0 auto;height:28px;align-items:center;padding:0 2px}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:100%;padding:1px 0 0}
+.cells span{height:8px;border-radius:3px;background:#1e2430;border:1px solid rgba(255,255,255,0.10);box-sizing:border-box}
+.cells span.ice{background:#22d3ee;border-color:transparent;box-shadow:0 0 6px rgba(34,211,238,0.45)}
+.cells span.cold{background:#3b82f6;border-color:transparent}
+.cells span.cool{background:#254e7a;border-color:transparent}
+.cells span.neu{background:#475569;border-color:transparent}
+.cells span.warm{background:#b45309;border-color:transparent}
+.cells span.hot{background:#f97316;border-color:transparent}
+.cells span.blaze{background:#ef4444;border-color:transparent;box-shadow:0 0 6px rgba(239,68,68,0.45)}
+/* ticker + compact 7s (window legend removed) */
+.trow{display:flex;align-items:center;gap:6px;flex:0 0 auto;height:28px;min-width:0}
+#sevens{flex:0 0 auto;display:flex;align-items:center;gap:4px;height:28px;padding:0 8px;border-radius:8px;background:var(--p1);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}
+#sevens i{font-style:normal;width:18px;height:18px;border-radius:4px;background:var(--seven);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+#sevens b{color:#fff;font-size:15px;line-height:1}
+.ticker{flex:1 1 auto;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow:hidden;height:28px;align-items:center;padding:0;min-width:0}
 .ticker .r{min-width:0;height:24px;border-radius:5px;background:var(--p2);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--mut)}
 .ticker .r.box{color:var(--text)}.ticker .r.s7{background:var(--seven);color:#fff}
 .ticker .r.first{outline:2px solid var(--gold);color:#fff}.ticker .r.sd{opacity:.5}
@@ -205,9 +202,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
     <div class="srow"><span>Lay on 4 / 10<small>5/9 lay $105 &middot; 6/8 lay $84</small></span><div class="seg2" id="laySeg"><button data-lay="140">$140</button><button data-lay="150">$150</button></div></div>
     <div class="sr"><button class="sc danger" id="resetBtn">Reset session</button><span class="sp"></span><button class="sb" id="setDone">Done</button></div>
   </div>
-  <div class="wbar"><div class="seg" id="winSeg"><button data-w="0">12</button><button data-w="1">24</button><button data-w="2">36</button><button data-w="3">All</button></div><span class="s7" id="sevens"><i>7</i><b>0</b></span></div>
   <div class="tiles" id="tiles"></div>
-  <div class="ticker" id="ticker"></div>
+  <div class="trow"><span id="sevens"><i>7</i><b>0</b></span><div class="ticker" id="ticker"></div></div>
   <div class="status" id="status"></div>
   <div class="row" id="pressRow" hidden></div>
   <div class="row" id="ctlRow"></div>
@@ -233,7 +229,8 @@ var ENG = (function () {
   var WAYS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
   var R2C = { 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "7", 8: "8", 9: "9", 10: "T", 11: "E", 12: "W" };
   var C2R = {}; Object.keys(R2C).forEach(function (k) { C2R[R2C[k]] = +k; });
-  var WINS = [12, 24, 36, 0];
+  var WINS = [12, 24, 36, 48, 60, 72];
+  var SHADE_COLOR = { ice: "#22d3ee", cold: "#3b82f6", cool: "#254e7a", neu: "#475569", warm: "#b45309", hot: "#f97316", blaze: "#ef4444" };
   var MAX_LOG = 200, MAX_HIST = 1200, MAX_SEED = 300, MAX_BYTES = 4600;
   function c2(x) { return Math.round(x * 100) / 100; }
   function fl(x) { return Math.floor(x * 100 + 1e-6) / 100; }
@@ -333,30 +330,48 @@ var ENG = (function () {
     });
     return src;
   }
-  // z-score per window: mu = N p, sigma = sqrt(N p (1-p)), z = (k - mu)/sigma; neutral/dim when N < 6
+  // z-score: expected = m*p, sd = sqrt(m*p*(1-p)), z = (k-expected)/sd. p = ways/36.
   function zstat(k, N, n) { var p = WAYS[n] / 36, mu = N * p, sd = Math.sqrt(N * p * (1 - p)); return sd ? (k - mu) / sd : 0; }
-  function level(z) { var a = Math.abs(z); return a < 1 ? 0 : a < 2 ? 1 : a < 3 ? 2 : 3; }
-  function word(z) { return z >= 2 ? "HOT" : z >= 1 ? "WARM" : z > -1 ? "EVEN" : z > -2 ? "COOL" : "COLD"; }
+  function shade(z) { return z <= -1.5 ? "ice" : z <= -0.8 ? "cold" : z <= -0.35 ? "cool" : z < 0.35 ? "neu" : z < 0.8 ? "warm" : z < 1.5 ? "hot" : "blaze"; }
+  function shadeColor(z) { return SHADE_COLOR[shade(z)]; }
+  function word(z) { return { ice: "ICE", cold: "COLD", cool: "COOL", neu: "EVEN", warm: "WARM", hot: "HOT", blaze: "BLAZE" }[shade(z)]; }
   function windowStats(hist, win) {
     var h = win ? hist.slice(-win) : hist, N = h.length, cnt = { 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
     for (var i = 0; i < N; i++) cnt[C2R[h[i]]]++;
     return { N: N, cnt: cnt };
   }
-  function hotcold(hist, sel) {
-    var ws = WINS.map(function (w) { return windowStats(hist, w); });
-    var prim = sel >= 0 && sel < WINS.length ? sel : hist.length >= 24 ? 1 : 3; // chosen window, else last 24 (All if fewer than 24 rolls)
+  function cellTitle(c) {
+    if (!c.filled) return "Last " + c.win + ": not enough rolls";
+    return "Last " + c.N + ": " + (c.k === 1 ? "1 hit" : c.k + " hits") + " (exp " + c.exp.toFixed(1) + ", z " + c.z.toFixed(2) + ")";
+  }
+  // 6 layers: populate W when N>=W; box 1 (W=12) also fills once N>=4 using rolls so far.
+  function hotcold(hist) {
+    var Ntot = (hist || "").length;
     var tiles = BOX.map(function (n) {
-      var cells = ws.map(function (st, i) {
-        var z = st.N >= 6 ? zstat(st.cnt[n], st.N, n) : 0;
-        return { win: WINS[i], N: st.N, k: st.cnt[n], z: z, lvl: st.N >= 6 ? level(z) : 0, hot: z > 0, dim: st.N < 6 };
+      var cells = WINS.map(function (w, i) {
+        var early = i === 0 && Ntot >= 4 && Ntot < w;
+        var filled = Ntot >= w || early;
+        if (!filled) {
+          var empty = { win: w, N: 0, k: 0, z: 0, exp: 0, filled: false, dim: true, shade: "", hot: false };
+          empty.title = cellTitle(empty);
+          return empty;
+        }
+        var m = early ? Ntot : w, st = windowStats(hist, m), k = st.cnt[n], p = WAYS[n] / 36, exp = m * p, z = zstat(k, m, n);
+        var c = { win: w, N: m, k: k, z: z, exp: exp, filled: true, dim: false, shade: shade(z), hot: z > 0 };
+        c.title = cellTitle(c);
+        return c;
       });
-      var p = cells[prim];
-      return { n: n, cells: cells, k: p.k, N: p.N, z: p.z, lvl: p.lvl, hot: p.hot, dim: p.dim, word: p.dim ? "\u2014" : word(p.z) };
+      var filled = cells.filter(function (c) { return c.filled; });
+      var mean = filled.length ? filled.reduce(function (s, c) { return s + c.z; }, 0) / filled.length : 0;
+      var dim = !filled.length, last = filled.length ? filled[filled.length - 1] : null;
+      return { n: n, cells: cells, k: last ? last.k : 0, N: last ? last.N : 0, z: mean, shade: dim ? "" : shade(mean), hot: mean > 0, dim: dim, word: dim ? "\u2014" : word(mean) };
     });
     var coldest = 0;
-    if (ws[prim].N >= 6) { var mn = Infinity; tiles.forEach(function (t) { if (t.z < mn - 1e-9) { mn = t.z; coldest = t.n; } }); }
-    var s7 = ws[prim];
-    return { N: hist.length, primWin: WINS[prim], primN: ws[prim].N, tiles: tiles, coldest: coldest, sevens: s7.cnt[7], e7: s7.N / 6 };
+    if (Ntot >= 4) { var mn = Infinity; tiles.forEach(function (t) { if (!t.dim && t.z < mn - 1e-9) { mn = t.z; coldest = t.n; } }); }
+    var look = Math.min(Ntot, 72), s7 = look ? windowStats(hist, look).cnt[7] : 0;
+    var primWin = 0, primN = 0;
+    WINS.forEach(function (w, i) { if (Ntot >= w || (i === 0 && Ntot >= 4)) { primWin = w; primN = Ntot >= w ? w : Ntot; } });
+    return { N: Ntot, primWin: primWin, primN: primN, tiles: tiles, coldest: coldest, sevens: s7, e7: look / 6 };
   }
   function acrossLabel(s) { return BOX.map(function (n) { return s.ax[n] || 0; }).join("-"); }
   // Store: base snapshot + recent token log (undo window). Folds oldest tokens into base.
@@ -398,8 +413,8 @@ var ENG = (function () {
         lay: lay, total: total, bankroll: bank, wins: wins, winMin: mn, winMax: mx, hit3: [c2(3 * mn), c2(3 * mx)], layWin: lw, vig: v, sevenOut: c2(lw - v - pt), layLoss: -lay };
     });
   }
-  return { TIER_BASE: TIER_BASE, TIER_LAY: TIER_LAY, tierGroup: tierGroup, tiers: tiers, BOX: BOX, WAYS: WAYS, WINS: WINS, R2C: R2C, C2R: C2R, init: init, bets: bets, apply: apply, placeWin: placeWin, layWin: layWin, layFor: layFor, vigOf: vigOf, sevenNet: sevenNet,
-    parseRolls: parseRolls, parseLocation: parseLocation, seedTok: seedTok, zstat: zstat, word: word, hotcold: hotcold, acrossLabel: acrossLabel, acrossBase: acrossBase,
+  return { TIER_BASE: TIER_BASE, TIER_LAY: TIER_LAY, tierGroup: tierGroup, tiers: tiers, BOX: BOX, WAYS: WAYS, WINS: WINS, SHADE_COLOR: SHADE_COLOR, R2C: R2C, C2R: C2R, init: init, bets: bets, apply: apply, placeWin: placeWin, layWin: layWin, layFor: layFor, vigOf: vigOf, sevenNet: sevenNet,
+    parseRolls: parseRolls, parseLocation: parseLocation, seedTok: seedTok, zstat: zstat, shade: shade, shadeColor: shadeColor, word: word, cellTitle: cellTitle, hotcold: hotcold, acrossLabel: acrossLabel, acrossBase: acrossBase,
     Store: Store, tokStr: tokStr, parseLog: parseLog, money: money, sgn: sgn, MAX_LOG: MAX_LOG };
 })();
 if (typeof module !== "undefined") module.exports = ENG;
@@ -409,13 +424,12 @@ if (typeof module !== "undefined") module.exports = ENG;
 (function () {
   "use strict";
   if (typeof document === "undefined") return;
-  var KEY = "craps.bubble.v1", UIKEY = "craps.bubble.ui";
+  var KEY = "craps.bubble.v1";
   var $ = function (id) { return document.getElementById(id); };
   var store;
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   try { var raw = lsGet(KEY); store = raw ? ENG.Store.load(raw) : new ENG.Store(); } catch (e) { store = new ENG.Store(); }
-  var win = lsGet(UIKEY); win = win === null || win === "" ? 1 : +win; if (!(win >= 0 && win <= 3)) win = 1; // hot/cold window: 0=12 1=24 2=36 3=All
   function save() { try { lsSet(KEY, store.serialize()); } catch (e) {} }
   var M = ENG.money, SG = ENG.sgn;
   function toast(t) { var el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = "none"; }, 1600); }
@@ -435,27 +449,27 @@ if (typeof module !== "undefined") module.exports = ENG;
   preload();
   window.addEventListener("hashchange", function () { if (preload()) render(); });
 
-  function cellCls(c) { return c.dim ? "dim" : c.lvl ? (c.hot ? "h" : "c") + c.lvl : ""; }
+  function cellCls(c) { return c.filled ? c.shade : "empty"; }
   function lastLine(s) {
     if (!s.last) return "Tap each roll on the keypad";
     return "Last <b>" + s.last.n + "</b> <b class=\"" + pnCls(s.last.net) + "\">" + SG(s.last.net) + "</b> \u00b7 " + s.last.txt;
   }
   function render() {
-    var s = store.cur, b = ENG.bets(s), hc = ENG.hotcold(s.hist, win), pnl = s.cash - s.bank0;
+    var s = store.cur, b = ENG.bets(s), hc = ENG.hotcold(s.hist), pnl = s.cash - s.bank0;
     // top bar
     $("bank").textContent = M(s.cash);
     var pe = $("pnl"); pe.textContent = SG(pnl); pe.className = pnCls(pnl);
     var cb = $("bankBtn"); cb.classList.remove("stack"); if (cb.scrollWidth > cb.clientWidth + 1) cb.classList.add("stack");
     $("puck").textContent = s.point ? String(s.point) : "OFF"; $("puckBtn").classList.toggle("on", !!s.point);
     $("hcInfo").textContent = String(hc.N);
-    // window bar + 7s
-    Array.prototype.forEach.call(document.querySelectorAll("#winSeg button"), function (el) { el.classList.toggle("sel", +el.getAttribute("data-w") === win); });
     $("sevens").innerHTML = "<i>7</i><b>" + hc.sevens + "</b>";
-    // tiles: heat in selected window + 4 micro-bars (12 | 24 | 36 | All); tap = NO on that number
+    // tiles: 6 heat boxes (12·24·36·48·60·72); tap = NO on that number
     $("tiles").innerHTML = hc.tiles.map(function (t) {
       var isAv = s.avoid === t.n, cold = hc.coldest === t.n;
-      var cls = "tile" + (!t.dim && t.lvl ? (t.hot ? " h" : " c") + t.lvl : "") + (cold ? " coldest" : "") + (isAv ? (s.mode === "A" ? " av" : " av2") : "");
-      var cells = '<span class="cells">' + t.cells.map(function (c, i) { return '<span class="' + cellCls(c) + (i === win ? " sel" : "") + '" data-w="' + c.win + '" data-z="' + c.z.toFixed(2) + '"></span>'; }).join("") + "</span>";
+      var cls = "tile" + (t.shade ? " " + t.shade : "") + (cold ? " coldest" : "") + (isAv ? (s.mode === "A" ? " av" : " av2") : "");
+      var cells = '<span class="cells">' + t.cells.map(function (c) {
+        return '<span class="' + cellCls(c) + '" data-w="' + c.win + '"' + (c.filled ? ' data-z="' + c.z.toFixed(2) + '"' : "") + ' title="' + c.title + '" aria-label="' + c.title + '"></span>';
+      }).join("") + "</span>";
       return '<button class="' + cls + '" data-av="' + t.n + '" data-n="' + t.n + '" data-z="' + t.z.toFixed(2) + '" aria-label="NO ' + t.n + '">' +
         (isAv && s.mode === "A" ? '<span class="nb">NO</span>' : "") + (cold ? '<span class="snow">\u2744</span>' : "") + '<span class="n">' + t.n + "</span>" + cells + "</button>";
     }).join("");
@@ -523,7 +537,6 @@ if (typeof module !== "undefined") module.exports = ENG;
     else if (t.id === "x64") act({ t: "X", v: 64 });
   }
   ["tiles", "pressRow", "ctlRow", "status"].forEach(function (id) { $(id).addEventListener("click", stratClick); });
-  $("winSeg").addEventListener("click", function (e) { var t = e.target.closest("button"); if (!t) return; win = +t.getAttribute("data-w"); lsSet(UIKEY, String(win)); render(); });
   var sheets = { loadSheet: "loadBtn", puckSheet: "puckBtn", bankSheet: "bankBtn", setSheet: "setBtn", tierSheet: "tierBtn" };
   function closeSheets() { Object.keys(sheets).forEach(function (id) { $(id).classList.remove("open"); $(sheets[id]).classList.remove("open"); }); $("scrim").classList.remove("open", "fix"); }
   function toggleSheet(id) { var o = !$(id).classList.contains("open"); closeSheets(); if (o) { $(id).classList.add("open"); $(sheets[id]).classList.add("open"); $("scrim").classList.add("open"); } return o; }
