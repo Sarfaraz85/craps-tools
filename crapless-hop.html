@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f15"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Crapless Hop</title>
+<style>
+:root{--bg:#0b0f15;--p1:#141b24;--p2:#1c2632;--p3:#273343;--line:#334256;--text:#f1f5fa;--mut:#9fb0c4;--gold:#f5b82e;--good:#2fd07a;--bad:#ff5d5d;--seven:#c8372b;
+--ui:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text);font-family:var(--ui)}
+body{overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}
+button,textarea{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+textarea{cursor:text;user-select:text;-webkit-user-select:text;touch-action:auto}
+#app{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;max-width:520px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:5px;position:relative}
+.top{display:flex;gap:5px;align-items:stretch;flex:0 0 auto;height:48px}
+.top button{border-radius:11px;background:var(--p2);border:1px solid var(--line);font-weight:800;min-width:48px}
+.brand{flex:1 1 auto;display:flex;align-items:center;gap:8px;padding:0 10px;min-width:0;border:1.5px solid #3c4a5c;background:var(--p1);border-radius:11px;overflow:hidden}
+.brand .nm{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--mut);text-transform:uppercase;white-space:nowrap}
+.brand b{font-size:20px;white-space:nowrap;line-height:1}
+.brand small{font-size:13px;font-weight:800;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb{flex:0 0 auto;padding:0 10px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#cbd6e2}
+.tb:disabled{opacity:.35}
+.gear{flex:0 0 48px;font-size:22px !important}
+.trow{display:flex;align-items:center;gap:6px;flex:0 0 auto;height:28px;min-width:0}
+.ticker{flex:1 1 auto;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;overflow:hidden;height:28px;align-items:center;min-width:0}
+.ticker .r{min-width:0;height:24px;border-radius:5px;background:var(--p2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--mut)}
+.ticker .r.hard{color:var(--gold)}
+.ticker .r.first{outline:2px solid var(--gold);color:#fff}
+.ticker .empty{grid-column:1/-1;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.banner{flex:0 0 auto;background:#17222f;border:1.5px solid #34506e;border-radius:12px;padding:6px 8px 7px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.bhead{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.col h3{font-size:11px;font-weight:900;letter-spacing:.08em;color:var(--mut);margin-bottom:3px}
+.col.hot h3{color:#f97316}.col.cold h3{color:#3b82f6}
+.item{display:flex;align-items:baseline;justify-content:space-between;gap:6px;min-height:18px;font-size:13.5px;font-weight:800;line-height:1.2;min-width:0}
+.item .who{white-space:nowrap}
+.item .vs{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item.ice .who{color:#22d3ee}.item.cold .who{color:#3b82f6}.item.cool .who{color:#7aa0c8}
+.item.warm .who{color:#d97706}.item.hot .who{color:#f97316}.item.blaze .who{color:#ef4444}
+.item.neu .who{color:var(--text)}
+.need{font-size:13px;font-weight:700;color:var(--mut);padding:6px 2px}
+.wins{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.wins button{min-height:44px;border-radius:10px;background:var(--p1);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mut)}
+.wins button.sel{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.totals{flex:0 0 auto;display:flex;align-items:center;gap:8px;min-height:32px;padding:0 2px;font-size:12.5px;font-weight:700;color:var(--mut);min-width:0;overflow:hidden}
+.totals b{color:var(--text);font-weight:800}
+.totals .h{color:#f97316}.totals .c{color:#3b82f6}
+.board{flex:1 1 auto;display:flex;flex-direction:column;gap:4px;min-height:0}
+.brow{flex:1 1 0;display:flex;gap:4px;min-height:48px;align-items:stretch}
+.tn{flex:0 0 22px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:var(--mut)}
+.tn.s7{color:#ff8a7e}
+.hop{flex:1 1 0;min-width:0;min-height:48px;border-radius:11px;background:#1e2834;border:1.5px solid #3c4a5c;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 3px 5px}
+.hop:active{transform:scale(.97);background:#344457}
+.hop .lab{font-size:17px;font-weight:800;line-height:1.05;margin-top:2px}
+.hop .lab i{font-style:normal;font-size:9px;font-weight:900;letter-spacing:.04em;color:var(--gold);margin-left:3px;vertical-align:5px}
+.hop.hard{background:#221d10;border-color:#8a6a22}
+.hop.hard .lab{color:var(--gold)}
+.hop.last{outline:2px solid #fff;outline-offset:0}
+.hop.ice{background:#0a2a32;border-color:#22d3ee}.hop.cold{background:#0f2744;border-color:#3b82f6}.hop.cool{background:#152033;border-color:#3a5a7a}
+.hop.warm{background:#2a1c0c;border-color:#b45309}.hop.hot{background:#3a1e0a;border-color:#f97316}.hop.blaze{background:#3a1212;border-color:#ef4444}
+.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;width:100%;padding:1px 0 0}
+.cells span{height:7px;border-radius:3px;background:#1e2430;border:1px solid rgba(255,255,255,0.10);box-sizing:border-box}
+.cells span.ice{background:#22d3ee;border-color:transparent;box-shadow:0 0 6px rgba(34,211,238,0.45)}
+.cells span.cold{background:#3b82f6;border-color:transparent}
+.cells span.cool{background:#254e7a;border-color:transparent}
+.cells span.neu{background:#475569;border-color:transparent}
+.cells span.warm{background:#b45309;border-color:transparent}
+.cells span.hot{background:#f97316;border-color:transparent}
+.cells span.blaze{background:#ef4444;border-color:transparent;box-shadow:0 0 6px rgba(239,68,68,0.45)}
+.sheet{position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:40;background:#0e141c;display:none;flex-direction:column;border-left:1px solid #2a3646;border-right:1px solid #2a3646}
+.sheet.open{display:flex}
+.thd{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px 12px;background:#141c27;border-bottom:1px solid var(--line)}
+.thd h2{flex:1;font-size:19px;font-weight:900;color:var(--gold)}
+.thd .done{flex:0 0 auto;min-height:48px;min-width:84px;border-radius:12px;background:var(--gold);color:#1a1205;font-weight:900;font-size:17px}
+.sbody{flex:1 1 auto;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding:10px 12px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+.card{background:#18212c;border:1px solid #34445a;border-radius:14px;padding:12px 12px 14px}
+.card h3{font-size:14px;font-weight:900;color:var(--gold);margin-bottom:8px}
+.card p,.card li{font-size:14px;line-height:1.4;color:#d5deea}
+.card ul{padding-left:18px}
+.card .note{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.35}
+.pay{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:14.5px;font-weight:700}
+.pay span:nth-child(odd){color:var(--mut)}
+.pay span:nth-child(even){text-align:right}
+#seedIn{width:100%;min-height:88px;border-radius:12px;background:var(--p1);border:1px solid var(--line);padding:10px;font-size:15px;line-height:1.35;resize:vertical}
+.srow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.srow>span{flex:1;font-size:15px;font-weight:700}
+.srow>span small{display:block;font-size:12px;font-weight:600;color:var(--mut)}
+.tg{min-height:44px;min-width:96px;border-radius:22px;font-weight:900;font-size:15px;background:#3a1616;color:#ffb4b4;border:1px solid #8a3b3b}
+.tg.on{background:#16402a;color:#bfffd9;border-color:#2f9a62}
+.go{min-height:48px;border-radius:12px;background:#143f2c;border:1px solid #2f9a62;color:#eafff3;font-weight:900;font-size:16px;padding:0 14px;flex:1}
+.ghost{min-height:48px;border-radius:12px;background:var(--p2);border:1px solid var(--line);font-weight:800;font-size:15px;padding:0 14px;flex:1}
+.danger{min-height:48px;border-radius:12px;background:#3a1616;border:1px solid #8a3b3b;color:#ffb4b4;font-weight:900;font-size:16px;width:100%}
+.confirm{position:absolute;left:10px;right:10px;top:70px;z-index:50;background:#1a1212;border:1.5px solid #8a3b3b;border-radius:16px;padding:14px;display:none}
+.confirm.open{display:block}
+.confirm p{font-size:15px;font-weight:700;margin-bottom:10px}
+.toast{position:absolute;left:50%;transform:translateX(-50%);top:60px;pointer-events:none;white-space:nowrap;border:1px solid var(--gold);background:#000d;padding:8px 14px;border-radius:20px;font-size:13px;display:none;z-index:30}
+@media (max-height:760px){.hop .lab{font-size:15px}.banner{padding:5px 7px}.item{font-size:13px}}
+@media (max-width:370px){.brand .nm{display:none}.hop .lab{font-size:15px}.tn{flex-basis:18px;font-size:12px}}
+</style>
+</head><body>
+<div id="app">
+  <div class="top">
+    <div class="brand" id="brand"><span class="nm">Crapless</span><b id="nRolls">0</b><small id="lastLab">rolls</small></div>
+    <button class="tb" id="undoBtn" aria-label="Undo last roll" disabled>Undo</button>
+    <button class="tb gear" id="setBtn" aria-label="Settings and payouts">&#9881;</button>
+  </div>
+  <div class="trow"><div class="ticker" id="ticker"><span class="empty">Tap a hop to record the roll</span></div></div>
+  <div class="banner" id="banner"></div>
+  <div class="totals" id="totals"></div>
+  <div class="board" id="board"></div>
+  <div class="sheet" id="sheet">
+    <div class="thd"><h2>Pays &amp; load</h2><button class="done" id="doneBtn">Done</button></div>
+    <div class="sbody">
+      <div class="card">
+        <h3>Hop bets — typical, check your machine</h3>
+        <div class="pay">
+          <span>Easy hop (e.g. 3-4)</span><span>15:1 · house 11.1%</span>
+          <span>Hard hop (e.g. 4-4)</span><span>30:1 · house 13.9%</span>
+        </div>
+        <p class="note">True odds are 17:1 easy and 35:1 hard. At those typical pays, easy hop EV is −4/36 (−11.1%) and hard hop EV is −5/36 (−13.9%). Hot or cold does not change the edge.</p>
+      </div>
+      <div class="card">
+        <h3>Crapless place (typical)</h3>
+        <div class="pay">
+          <span>Place 2 or 12</span><span>11:2</span>
+          <span>Place 3 or 11</span><span>11:4</span>
+          <span>Place 4 or 10</span><span>9:5</span>
+          <span>Place 5 or 9</span><span>7:5</span>
+          <span>Place 6 or 8</span><span>7:6</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Load past rolls</h3>
+        <p class="note">Paste two-digit dice pairs, oldest first: 34,66,15. Check newest-first if the list starts with the last roll. Same format in a link: #rolls=34,66,15</p>
+        <textarea id="seedIn" placeholder="34,66,15,22,…" aria-label="Paste rolls"></textarea>
+        <div class="srow"><span>Newest first<small>Reverse the paste order</small></span><button class="tg" id="nfBtn" aria-pressed="false">OFF</button></div>
+        <div class="srow"><button class="go" id="loadBtn">Load rolls</button><button class="ghost" id="copyBtn">Copy link</button></div>
+      </div>
+      <div class="card">
+        <h3>Session</h3>
+        <p class="note">Saved on this phone only (not to GitHub). Reset clears rolls and keeps your window size.</p>
+        <button class="danger" id="resetBtn">Reset rolls</button>
+      </div>
+    </div>
+  </div>
+  <div class="confirm" id="confirm">
+    <p>Clear all rolls on this device?</p>
+    <div class="srow"><button class="danger" id="yesReset" style="flex:1">Yes, reset</button><button class="ghost" id="noReset">Cancel</button></div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+//ENGINE>
+var ENG = (function () {
+  "use strict";
+  var WINS = [12, 24, 36, 48, 60, 72];
+  var TOTALS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  var WAYS = { 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 5, 9: 4, 10: 3, 11: 2, 12: 1 };
+  var SHADE_COLOR = { ice: "#22d3ee", cold: "#3b82f6", cool: "#254e7a", neu: "#475569", warm: "#b45309", hot: "#f97316", blaze: "#ef4444" };
+  var MAX_HIST = 720, MAX_SEED = 400, MAX_LOG = 200, MAX_BYTES = 5000;
+  var HOPS = [];
+  (function () {
+    for (var t = 2; t <= 12; t++) {
+      for (var a = 1; a <= 6; a++) {
+        var b = t - a;
+        if (b >= 1 && b <= 6 && a <= b) {
+          HOPS.push({ id: "" + a + b, a: a, b: b, hard: a === b, total: t, ways: a === b ? 1 : 2, p: (a === b ? 1 : 2) / 36, label: a + "-" + b });
+        }
+      }
+    }
+  })();
+  var BY_ID = {};
+  HOPS.forEach(function (h) { BY_ID[h.id] = h; });
+  var GROUPS = TOTALS.map(function (t) { return { total: t, hops: HOPS.filter(function (h) { return h.total === t; }) }; });
+
+  function normPair(a, b) { var lo = Math.min(a, b), hi = Math.max(a, b); return "" + lo + hi; }
+  function hopEV(hard) { var p = hard ? 1 / 36 : 2 / 36, pay = hard ? 30 : 15; return p * pay + (1 - p) * (-1); }
+  function hopEdgePct(hard) { return Math.round(Math.abs(hopEV(hard)) * 1000) / 10; }
+  function clone(s) { return { hist: s.hist.slice(), nRolls: s.nRolls, win: s.win, last: s.last }; }
+  function init(o) { o = o || {}; return { hist: [], nRolls: 0, win: WINS.indexOf(o.win) >= 0 ? o.win : 36, last: null }; }
+
+  function apply(s, tok) {
+    s = clone(s);
+    if (typeof tok === "string") {
+      if (!BY_ID[tok]) return s;
+      s.hist = s.hist.concat([tok]);
+      s.nRolls++;
+      s.last = tok;
+    } else if (tok && tok.t === "S") {
+      var v = (tok.v || []).filter(function (id) { return BY_ID[id]; });
+      s.hist = v.concat(s.hist);
+    } else if (tok && tok.t === "W") {
+      if (WINS.indexOf(tok.v) >= 0) s.win = tok.v;
+    }
+    if (s.hist.length > MAX_HIST) s.hist = s.hist.slice(-MAX_HIST);
+    return s;
+  }
+  function tokStr(tok) {
+    if (typeof tok === "string") return tok;
+    if (tok.t === "S") return "(S" + (tok.v || []).join("") + ")";
+    return "(" + tok.t + (tok.v === undefined ? "" : tok.v) + ")";
+  }
+  function parseLog(str) {
+    var out = [], re = /\((S)([^)]*)\)|\(([W])([^)]*)\)|([1-6][1-6])/g, m;
+    while ((m = re.exec(str || ""))) {
+      if (m[5]) out.push(m[5]);
+      else if (m[1] === "S") {
+        var raw = m[2] || "", rolls = [];
+        for (var i = 0; i + 1 < raw.length; i += 2) {
+          var id = raw.slice(i, i + 2);
+          if (BY_ID[id]) rolls.push(id);
+        }
+        out.push({ t: "S", v: rolls });
+      } else out.push({ t: m[3], v: +m[4] });
+    }
+    return out;
+  }
+  function parseRolls(text, newestFirst) {
+    var parts = String(text || "").split(/[\s,;|/]+/).filter(Boolean), rolls = [], bad = 0;
+    parts.forEach(function (p) {
+      var m = /^([1-6])[\-xX]?([1-6])$/.exec(p);
+      if (m) rolls.push(normPair(+m[1], +m[2]));
+      else bad++;
+    });
+    if (newestFirst) rolls.reverse();
+    if (rolls.length > MAX_SEED) rolls = rolls.slice(-MAX_SEED);
+    return { rolls: rolls, bad: bad };
+  }
+  function seedTok(rolls) { return { t: "S", v: (rolls || []).slice() }; }
+  function parseLocation(hash, search) {
+    var src = null;
+    [String(hash || "").replace(/^#/, ""), String(search || "").replace(/^\?/, "")].forEach(function (q) {
+      if (src) return;
+      var m = /(?:^|&)rolls=([^&]*)/.exec(q);
+      if (m) { var nf = /(?:^|&)(?:newest|nf)=(1|true|yes)(?:&|$)/.test(q); src = parseRolls(decodeURIComponent(m[1].replace(/\+/g, " ")), nf); }
+    });
+    return src;
+  }
+
+  function zstat(k, N, p) { var mu = N * p, sd = Math.sqrt(N * p * (1 - p)); return sd ? (k - mu) / sd : 0; }
+  function zTotal(k, N, n) { return zstat(k, N, WAYS[n] / 36); }
+  function shade(z) { return z <= -1.5 ? "ice" : z <= -0.8 ? "cold" : z <= -0.35 ? "cool" : z < 0.35 ? "neu" : z < 0.8 ? "warm" : z < 1.5 ? "hot" : "blaze"; }
+  function shadeColor(z) { return SHADE_COLOR[shade(z)]; }
+  function word(z) { return { ice: "ICE", cold: "COLD", cool: "COOL", neu: "EVEN", warm: "WARM", hot: "HOT", blaze: "BLAZE" }[shade(z)]; }
+
+  function windowHopCounts(hist, win) {
+    var h = win ? hist.slice(-win) : hist, N = h.length, cnt = {};
+    HOPS.forEach(function (x) { cnt[x.id] = 0; });
+    for (var i = 0; i < N; i++) if (cnt[h[i]] !== undefined) cnt[h[i]]++;
+    return { N: N, cnt: cnt };
+  }
+  function windowTotalCounts(hist, win) {
+    var h = win ? hist.slice(-win) : hist, N = h.length, cnt = { 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0 };
+    for (var i = 0; i < N; i++) { var hp = BY_ID[h[i]]; if (hp) cnt[hp.total]++; }
+    return { N: N, cnt: cnt };
+  }
+  function cellTitle(c, label) {
+    if (!c.filled) return "Last " + c.win + ": not enough rolls";
+    return "Last " + c.N + ": " + (c.k === 1 ? "1 hit" : c.k + " hits") + " (exp " + c.exp.toFixed(1) + ", z " + c.z.toFixed(2) + ") · " + label;
+  }
+  function hopHeat(hist) {
+    var Ntot = (hist || []).length;
+    var tiles = HOPS.map(function (h) {
+      var cells = WINS.map(function (w, i) {
+        var early = i === 0 && Ntot >= 4 && Ntot < w;
+        var filled = Ntot >= w || early;
+        if (!filled) {
+          var empty = { win: w, N: 0, k: 0, z: 0, exp: 0, filled: false, dim: true, shade: "", hot: false };
+          empty.title = cellTitle(empty, h.label);
+          return empty;
+        }
+        var m = early ? Ntot : w, st = windowHopCounts(hist, m), k = st.cnt[h.id], exp = m * h.p, z = zstat(k, m, h.p);
+        var c = { win: w, N: m, k: k, z: z, exp: exp, filled: true, dim: false, shade: shade(z), hot: z > 0 };
+        c.title = cellTitle(c, h.label);
+        return c;
+      });
+      var filled = cells.filter(function (c) { return c.filled; });
+      var mean = filled.length ? filled.reduce(function (s, c) { return s + c.z; }, 0) / filled.length : 0;
+      var dim = !filled.length, last = filled.length ? filled[filled.length - 1] : null;
+      return { hop: h, cells: cells, k: last ? last.k : 0, N: last ? last.N : 0, z: mean, shade: dim ? "" : shade(mean), hot: mean > 0, dim: dim, word: dim ? "\u2014" : word(mean) };
+    });
+    return { N: Ntot, tiles: tiles };
+  }
+  function cmpHot(a, b) { return b.z - a.z || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }
+  function cmpCold(a, b) { return a.z - b.z || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }
+  function fmtItem(it) { return it.label + ": " + it.k + " vs " + it.exp.toFixed(1) + " exp"; }
+  function rankWindow(hist, win, kind) {
+    var Ntot = (hist || []).length;
+    var early = Ntot >= 4 && Ntot < win;
+    var filled = Ntot >= win || early;
+    if (!filled) return { filled: false, N: 0, win: win, hot: [], cold: [], items: [] };
+    var m = early ? Ntot : win;
+    var items;
+    if (kind === "total") {
+      var stT = windowTotalCounts(hist, m);
+      items = TOTALS.map(function (n) {
+        var k = stT.cnt[n], p = WAYS[n] / 36, exp = m * p, z = zstat(k, m, p);
+        return { id: String(n), label: String(n), k: k, exp: exp, z: z, shade: shade(z), N: m };
+      });
+    } else {
+      var st = windowHopCounts(hist, m);
+      items = HOPS.map(function (h) {
+        var k = st.cnt[h.id], exp = m * h.p, z = zstat(k, m, h.p);
+        return { id: h.id, label: h.label, hard: h.hard, k: k, exp: exp, z: z, shade: shade(z), N: m };
+      });
+    }
+    return {
+      filled: true, N: m, win: win, items: items,
+      hot: items.slice().sort(cmpHot).slice(0, 3),
+      cold: items.slice().sort(cmpCold).slice(0, 3)
+    };
+  }
+  function topHops(hist, win) { return rankWindow(hist, win, "hop"); }
+  function topTotals(hist, win) { return rankWindow(hist, win, "total"); }
+
+  function Store(base) { this.base = base || init(); this.log = []; this.cur = this.base; }
+  Store.prototype.push = function (tok) { this.log.push(tok); this.cur = apply(this.cur, tok); this.fold(); return this.cur; };
+  Store.prototype.undo = function () { if (!this.log.length) return false; this.log.pop(); this.replay(); return true; };
+  Store.prototype.replay = function () { var s = this.base; this.log.forEach(function (t) { s = apply(s, t); }); this.cur = s; };
+  Store.prototype.fold = function () {
+    while (this.log.length > MAX_LOG || (this.log.length && this.bytes() > MAX_BYTES)) { this.base = apply(this.base, this.log.shift()); }
+    while (this.bytes() > MAX_BYTES && this.base.hist.length > 50) { this.base.hist = this.base.hist.slice(Math.ceil(this.base.hist.length * 0.1)); this.replay(); }
+  };
+  Store.prototype.serialize = function () {
+    var b = this.base;
+    return JSON.stringify({ v: 1, b: { hs: b.hist.join(""), nr: b.nRolls, w: b.win, la: b.last }, l: this.log.map(tokStr).join("") });
+  };
+  Store.prototype.bytes = function () { return this.serialize().length; };
+  Store.load = function (str) {
+    var o = JSON.parse(str), b = o.b || {}, s = init({ win: b.w });
+    var hs = String(b.hs || "");
+    s.hist = [];
+    for (var i = 0; i + 1 < hs.length; i += 2) { var id = hs.slice(i, i + 2); if (BY_ID[id]) s.hist.push(id); }
+    s.nRolls = b.nr || 0; s.last = BY_ID[b.la] ? b.la : (s.hist.length ? s.hist[s.hist.length - 1] : null);
+    var st = new Store(s); st.log = parseLog(o.l); st.replay(); return st;
+  };
+
+  function shareHash(hist, newestFirst) {
+    var parts = (hist || []).slice();
+    if (newestFirst) parts = parts.slice().reverse();
+    return "rolls=" + parts.join(",") + (newestFirst ? "&newest=1" : "");
+  }
+
+  return {
+    WINS: WINS, TOTALS: TOTALS, WAYS: WAYS, HOPS: HOPS, BY_ID: BY_ID, GROUPS: GROUPS, SHADE_COLOR: SHADE_COLOR,
+    MAX_HIST: MAX_HIST, MAX_SEED: MAX_SEED, MAX_LOG: MAX_LOG,
+    normPair: normPair, hopEV: hopEV, hopEdgePct: hopEdgePct, init: init, apply: apply,
+    parseRolls: parseRolls, parseLocation: parseLocation, seedTok: seedTok, tokStr: tokStr, parseLog: parseLog,
+    zstat: zstat, zTotal: zTotal, shade: shade, shadeColor: shadeColor, word: word,
+    windowHopCounts: windowHopCounts, windowTotalCounts: windowTotalCounts,
+    hopHeat: hopHeat, topHops: topHops, topTotals: topTotals, fmtItem: fmtItem, shareHash: shareHash,
+    Store: Store, MAX_BYTES: MAX_BYTES
+  };
+})();
+if (typeof module !== "undefined") module.exports = ENG;
+//<ENGINE
+</script>
+<script>
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  var KEY = "craps.crapless.hop.v1";
+  var $ = function (id) { return document.getElementById(id); };
+  var store;
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  try { var raw = lsGet(KEY); store = raw ? ENG.Store.load(raw) : new ENG.Store(); } catch (e) { store = new ENG.Store(); }
+  function save() { try { lsSet(KEY, store.serialize()); } catch (e) {} }
+  function toast(t) { var el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = "none"; }, 1600); }
+  function act(tok) { store.push(tok); save(); render(); }
+
+  function preload() {
+    var src = ENG.parseLocation(location.hash, location.search);
+    if (!src || !src.rolls.length) return;
+    act(ENG.seedTok(src.rolls));
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    toast("Loaded " + src.rolls.length + " roll" + (src.rolls.length === 1 ? "" : "s") + (src.bad ? " (" + src.bad + " skipped)" : ""));
+  }
+
+  function itemRow(it) {
+    return '<div class="item ' + it.shade + '">' + it.label + ": " + it.k + " vs " + it.exp.toFixed(1) + " exp</div>";
+  }
+  function renderBanner() {
+    var s = store.cur, r = ENG.topHops(s.hist, s.win);
+    var wins = '<div class="wins" id="wins">' + ENG.WINS.map(function (w) {
+      return '<button data-w="' + w + '" class="' + (s.win === w ? "sel" : "") + '" aria-pressed="' + (s.win === w ? "true" : "false") + '">' + w + "</button>";
+    }).join("") + "</div>";
+    if (!r.filled) {
+      $("banner").innerHTML = '<div class="need">Top 3 hot / cold after 4 rolls · window ' + s.win + "</div>" + wins;
+      return;
+    }
+    var note = r.N === s.win ? "last " + s.win : "last " + r.N + " (of " + s.win + ")";
+    $("banner").innerHTML =
+      '<div class="bhead"><div class="col hot"><h3>HOT · ' + note + "</h3>" + r.hot.map(itemRow).join("") +
+      '</div><div class="col cold"><h3>COLD · ' + note + "</h3>" + r.cold.map(itemRow).join("") + "</div></div>" + wins;
+  }
+  function renderTotals() {
+    var s = store.cur, r = ENG.topTotals(s.hist, s.win);
+    if (!r.filled) { $("totals").innerHTML = "Totals 2–12: top 3 once 4 rolls are in"; return; }
+    $("totals").innerHTML = 'Totals <span class="h">hot ' + r.hot.map(function (x) { return x.label; }).join(", ") +
+      '</span> · <span class="c">cold ' + r.cold.map(function (x) { return x.label; }).join(", ") + "</span>";
+  }
+  function renderBoard() {
+    var s = store.cur, heat = ENG.hopHeat(s.hist), byId = {};
+    heat.tiles.forEach(function (t) { byId[t.hop.id] = t; });
+    $("board").innerHTML = ENG.GROUPS.map(function (g) {
+      var hops = g.hops.map(function (h) {
+        var t = byId[h.id], cls = "hop" + (h.hard ? " hard" : "") + (t.shade ? " " + t.shade : "") + (s.last === h.id ? " last" : "");
+        var cells = '<span class="cells">' + t.cells.map(function (c) {
+          return '<span class="' + (c.filled ? c.shade : "") + '" title="' + c.title + '"></span>';
+        }).join("") + "</span>";
+        return '<button class="' + cls + '" data-hop="' + h.id + '" aria-label="Enter ' + h.label + (h.hard ? " hard" : "") + '" title="' + (t.cells[0] ? t.cells.filter(function (c) { return c.filled; }).pop() || t.cells[0] : t.cells[0]).title + '"><span class="lab">' + h.label + (h.hard ? "<i>H</i>" : "") + "</span>" + cells + "</button>";
+      }).join("");
+      return '<div class="brow"><span class="tn' + (g.total === 7 ? " s7" : "") + '">' + g.total + "</span>" + hops + "</div>";
+    }).join("");
+  }
+  function renderTicker() {
+    var hist = store.cur.hist, n = hist.length;
+    if (!n) { $("ticker").innerHTML = '<span class="empty">Tap a hop to record the roll</span>'; return; }
+    var show = hist.slice(-12);
+    $("ticker").innerHTML = show.map(function (id, i) {
+      var h = ENG.BY_ID[id], first = i === show.length - 1;
+      return '<span class="r' + (h.hard ? " hard" : "") + (first ? " first" : "") + '">' + h.label + "</span>";
+    }).join("");
+  }
+  function render() {
+    var s = store.cur, n = s.hist.length;
+    $("nRolls").textContent = String(n);
+    $("lastLab").textContent = n ? ("rolls" + (s.last && ENG.BY_ID[s.last] ? " · last " + ENG.BY_ID[s.last].label : "")) : "rolls";
+    $("undoBtn").disabled = !store.log.length;
+    renderTicker(); renderBanner(); renderTotals(); renderBoard();
+  }
+
+  $("board").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-hop]");
+    if (b) act(b.getAttribute("data-hop"));
+  });
+  $("banner").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-w]");
+    if (!b) return;
+    act({ t: "W", v: +b.getAttribute("data-w") });
+  });
+  $("undoBtn").addEventListener("click", function () { if (store.undo()) { save(); render(); } });
+  $("setBtn").addEventListener("click", function () { $("sheet").classList.add("open"); $("confirm").classList.remove("open"); });
+  $("doneBtn").addEventListener("click", function () { $("sheet").classList.remove("open"); });
+  $("nfBtn").addEventListener("click", function () {
+    var on = $("nfBtn").getAttribute("aria-pressed") !== "true";
+    $("nfBtn").setAttribute("aria-pressed", on ? "true" : "false");
+    $("nfBtn").className = "tg" + (on ? " on" : "");
+    $("nfBtn").textContent = on ? "ON" : "OFF";
+  });
+  $("loadBtn").addEventListener("click", function () {
+    var nf = $("nfBtn").getAttribute("aria-pressed") === "true";
+    var src = ENG.parseRolls($("seedIn").value, nf);
+    if (!src.rolls.length) { toast(src.bad ? "No valid dice pairs" : "Paste some rolls first"); return; }
+    act(ENG.seedTok(src.rolls));
+    $("sheet").classList.remove("open");
+    toast("Loaded " + src.rolls.length + " roll" + (src.rolls.length === 1 ? "" : "s") + (src.bad ? " (" + src.bad + " skipped)" : ""));
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var hash = ENG.shareHash(store.cur.hist, false);
+    var url = (location.origin && location.origin !== "null" ? (location.origin + location.pathname) : "crapless-hop.html") + "#" + hash;
+    function ok() { toast("Link copied"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok).catch(function () { toast(url); });
+    else toast(url);
+  });
+  $("resetBtn").addEventListener("click", function () { $("confirm").classList.add("open"); });
+  $("noReset").addEventListener("click", function () { $("confirm").classList.remove("open"); });
+  $("yesReset").addEventListener("click", function () {
+    var w = store.cur.win;
+    store = new ENG.Store(ENG.init({ win: w }));
+    save(); $("confirm").classList.remove("open"); $("sheet").classList.remove("open"); render(); toast("Rolls cleared");
+  });
+
+  render();
+  preload();
+  if ("serviceWorker" in navigator && location.protocol === "https:") { try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {} }
+})();
+</script>
+</body></html>
