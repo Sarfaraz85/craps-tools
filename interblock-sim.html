@@ -504,6 +504,99 @@ button:active{transform:scale(.97)}
   .chip span{width:25px;height:25px;font-size:10px}
   .ticker{width:100%;text-align:left;font-size:11px;white-space:nowrap}
 }
+/* ===== v10: contract-bet locks + roll/win/loss animations ===== */
+.lock-badge{
+  position:absolute;top:3px;left:4px;z-index:5;pointer-events:none;
+  display:inline-flex;align-items:center;gap:2px;padding:1px 5px;border-radius:8px;
+  font-size:8px;font-weight:900;letter-spacing:.5px;line-height:1.4;
+  background:rgba(4,18,9,.82);color:#ffe28a;border:1px solid rgba(255,216,77,.55);
+}
+.lock-badge.pass{top:50%;left:12px;transform:translateY(-50%);font-size:9px}
+.lr-box.locked-live{border-color:rgba(255,216,77,.55)}
+.roll-spot{animation:spotBox 1.4s ease-out}
+.roll-spot .num-mid{animation:spotNum 1.4s ease-out}
+@keyframes spotBox{
+  0%{box-shadow:0 0 0 0 rgba(255,216,77,0);filter:brightness(1)}
+  12%{box-shadow:0 0 0 3px #ffe27a,0 0 22px 6px rgba(255,216,77,.85);filter:brightness(1.35)}
+  60%{box-shadow:0 0 0 2px rgba(114,232,138,.8),0 0 14px 3px rgba(114,232,138,.5);filter:brightness(1.12)}
+  100%{box-shadow:0 0 0 0 rgba(255,216,77,0);filter:brightness(1)}
+}
+@keyframes spotNum{0%{transform:scale(1)}12%{transform:scale(1.22)}35%{transform:scale(1)}100%{transform:scale(1)}}
+.seven-spot-blue{animation:spotBlue 1.4s ease-out}
+.seven-spot-red{animation:spotRed 1.4s ease-out}
+@keyframes spotBlue{0%,100%{box-shadow:none}12%{box-shadow:0 0 0 3px #6fb4ff,0 0 26px 8px rgba(46,132,230,.85)}60%{box-shadow:0 0 0 2px rgba(46,132,230,.5)}}
+@keyframes spotRed{0%,100%{box-shadow:none}12%{box-shadow:0 0 0 3px #ff8a8a,0 0 26px 8px rgba(224,60,60,.85)}60%{box-shadow:0 0 0 2px rgba(224,60,60,.5)}}
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.fx-pop{
+  position:fixed;transform:translate(-50%,-50%);white-space:nowrap;
+  padding:2px 8px;border-radius:12px;font-size:12px;font-weight:900;letter-spacing:.2px;
+  font-variant-numeric:tabular-nums;box-shadow:0 3px 10px rgba(0,0,0,.55);
+  animation:fxUp 1.8s cubic-bezier(.2,.7,.3,1) forwards;
+}
+.fx-pop.win{background:linear-gradient(180deg,#2fd66a,#159a43);color:#fff;border:1.5px solid #b9ffd0;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.fx-pop.loss{background:linear-gradient(180deg,#e8453f,#a51d1d);color:#fff;border:1.5px solid #ffb3b0;animation-name:fxLoss}
+@keyframes fxUp{
+  0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}
+  14%{opacity:1;transform:translate(-50%,-70%) scale(1.12)}
+  28%{transform:translate(-50%,-95%) scale(1)}
+  75%{opacity:1;transform:translate(-50%,-150%)}
+  100%{opacity:0;transform:translate(-50%,-190%)}
+}
+@keyframes fxLoss{
+  0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}
+  12%{opacity:1;transform:translate(-46%,-60%) scale(1.08)}
+  22%{transform:translate(-54%,-65%) scale(1)}
+  32%{transform:translate(-50%,-70%)}
+  70%{opacity:1;transform:translate(-50%,-110%)}
+  100%{opacity:0;transform:translate(-50%,-140%)}
+}
+.fx-win-glow{animation:fxWinGlow 1.5s ease-out}
+.fx-loss-flash{animation:fxLossFlash 1.5s ease-out}
+@keyframes fxWinGlow{
+  0%{box-shadow:0 0 0 0 rgba(80,255,140,0)}
+  12%{box-shadow:0 0 0 3px #5dff97,0 0 18px 5px rgba(60,230,120,.7)}
+  100%{box-shadow:0 0 0 0 rgba(80,255,140,0)}
+}
+@keyframes fxLossFlash{
+  0%{box-shadow:0 0 0 0 rgba(255,70,70,0);filter:none}
+  12%{box-shadow:0 0 0 3px #ff5a5a,0 0 16px 4px rgba(255,60,60,.65);filter:brightness(.85) saturate(.8)}
+  40%{filter:brightness(.9)}
+  100%{box-shadow:0 0 0 0 rgba(255,70,70,0);filter:none}
+}
+.outcome-pill{
+  position:fixed;left:50%;top:64px;transform:translate(-50%,-8px);
+  z-index:46;pointer-events:none;display:flex;align-items:center;gap:8px;
+  padding:6px 14px 6px 10px;border-radius:22px;
+  background:rgba(6,20,11,.94);border:2px solid rgba(255,216,77,.8);color:#fff;
+  font-weight:900;font-size:15px;box-shadow:0 8px 22px rgba(0,0,0,.6);
+  opacity:0;visibility:hidden;
+}
+.outcome-pill.show{visibility:visible;animation:pillLife 1.8s ease-out forwards}
+.outcome-pill .op-dice{display:flex;gap:4px}
+.outcome-pill .op-dice .die{width:22px;height:22px;padding:3px;border-radius:4px}
+.outcome-pill .op-tot{color:var(--gold);letter-spacing:.4px}
+.outcome-pill.seven-out{border-color:#ff6b6b}
+.outcome-pill.seven-out .op-tot{color:#ff8a8a}
+.outcome-pill.seven-win{border-color:#6fb4ff}
+.outcome-pill.seven-win .op-tot{color:#8fc6ff}
+.outcome-pill .op-net.win{color:#6dff9c}
+.outcome-pill .op-net.loss{color:#ff8a8a}
+.outcome-pill .op-net.flat{color:#cfe9d5}
+@keyframes pillLife{
+  0%{opacity:0;transform:translate(-50%,-16px) scale(.9)}
+  10%{opacity:1;transform:translate(-50%,0) scale(1.04)}
+  18%{transform:translate(-50%,0) scale(1)}
+  78%{opacity:1;transform:translate(-50%,0)}
+  100%{opacity:0;transform:translate(-50%,-10px)}
+}
+@media (max-width:900px){
+  .outcome-pill{top:52px;font-size:13px;padding:5px 11px 5px 8px}
+  .fx-pop{font-size:11px;padding:2px 6px}
+  .lock-badge{font-size:7px;padding:0 4px;top:2px;left:3px}
+}
+@media (prefers-reduced-motion:reduce){
+  .roll-spot,.roll-spot .num-mid,.seven-spot-blue,.seven-spot-red,.fx-win-glow,.fx-loss-flash{animation-duration:.6s}
+}
 </style>
 </head>
 <body>
@@ -720,6 +813,8 @@ button:active{transform:scale(.97)}
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+<div class="outcome-pill" id="outcomePill" role="status" aria-live="polite"></div>
 
 <script>
 (function (root) {
@@ -902,23 +997,94 @@ button:active{transform:scale(.97)}
     return { ok: true, count: targets.length, total: needed };
   }
 
+  var ATS_KINDS = ["atsLow", "atsAll", "atsHigh"];
+
+  // Lucky Roller is a contract bet once the shooter's roll is live:
+  // a point is ON, or any ATS number is already lit since the last 7.
+  function atsLocked(st) {
+    return st.point !== null || (st.atsHits && st.atsHits.length > 0);
+  }
+  // Pass Line is a contract bet while the point is ON.
+  function passLocked(st) {
+    return st.point !== null;
+  }
+  function lockedAtsTotal(st) {
+    if (!atsLocked(st)) return 0;
+    return round2(ATS_KINDS.reduce(function (a, k) { return a + (st.bets[k] > 0 ? st.bets[k] : 0); }, 0));
+  }
+  function lockedPassTotal(st) {
+    return passLocked(st) && st.bets.pass > 0 ? st.bets.pass : 0;
+  }
+  function lockMsg(st) {
+    var a = lockedAtsTotal(st) > 0, p = lockedPassTotal(st) > 0;
+    if (a && p) return "Cleared removable bets (ATS & Pass Line stay up)";
+    if (a) return "Cleared removable bets (ATS stays up)";
+    if (p) return "Cleared removable bets (Pass Line stays up)";
+    return "Bets cleared";
+  }
+  // Restore any locked contract bets that an action would otherwise remove, refunding the difference.
+  function keepLocked(st, before) {
+    if (atsLocked(st)) ATS_KINDS.forEach(function (k) {
+      if (before[k] > 0 && !(st.bets[k] >= before[k])) {
+        st.credit = round2(st.credit - (before[k] - (st.bets[k] || 0)));
+        st.bets[k] = before[k];
+      }
+    });
+    if (passLocked(st) && before.pass > 0 && !(st.bets.pass >= before.pass)) {
+      st.credit = round2(st.credit - (before.pass - (st.bets.pass || 0)));
+      st.bets.pass = before.pass;
+    }
+  }
+
   function undoBet(st) {
     if (!st.undoStack.length) return { ok: false, msg: "Nothing to undo" };
+    var before = cloneBets(st.bets);
     var prev = st.undoStack.pop();
     st.credit = prev.credit;
     st.bets = prev.bets;
+    keepLocked(st, before);
     return { ok: true };
+  }
+
+  // Right-click / tap-to-remove a single bet box.
+  function removeBet(st, kind, key) {
+    var amt = (kind === "place" || kind === "buy" || kind === "hard" || kind === "hops")
+      ? (st.bets[kind][key] || 0) : (st.bets[kind] || 0);
+    if (amt <= 0) return { ok: false, msg: "No bet there to take down" };
+    if (ATS_KINDS.indexOf(kind) !== -1 && atsLocked(st)) {
+      return { ok: false, msg: "Lucky Roller is a contract bet — stays up until it wins or a 7" };
+    }
+    if (kind === "pass" && passLocked(st)) {
+      return { ok: false, msg: "Pass Line is a contract bet while the point is ON" };
+    }
+    pushUndo(st);
+    var refund = amt;
+    if (kind === "buy" && st.vigMode === "upfront") refund = round2(amt + calcVig(amt));
+    st.credit = round2(st.credit + refund);
+    if (kind === "place" || kind === "buy" || kind === "hard" || kind === "hops") delete st.bets[kind][key];
+    else st.bets[kind] = 0;
+    return { ok: true, refund: refund };
   }
 
   function clearBets(st) {
     var tb = totalBets(st.bets);
     if (tb <= 0) return { ok: false, msg: "No bets to clear" };
+    var keepAts = lockedAtsTotal(st), keepPass = lockedPassTotal(st);
+    var removable = round2(tb - keepAts - keepPass);
+    if (removable <= 0) {
+      var a = keepAts > 0, p = keepPass > 0;
+      return { ok: false, msg: a && p ? "Only contract bets left (ATS & Pass Line stay up)" : a ? "Only contract bets left (ATS stays up)" : "Only contract bet left (Pass Line stays up)" };
+    }
     pushUndo(st);
-    var refund = tb;
+    var refund = removable;
     if (st.vigMode === "upfront") refund = round2(refund + calcVig(sumObj(st.bets.buy)));
+    var kept = { atsLow: keepAts > 0 ? st.bets.atsLow : 0, atsAll: keepAts > 0 ? st.bets.atsAll : 0, atsHigh: keepAts > 0 ? st.bets.atsHigh : 0, pass: keepPass };
+    var msg = lockMsg(st);
     st.credit = round2(st.credit + refund);
     st.bets = emptyBets();
-    return { ok: true, refund: refund };
+    st.bets.atsLow = kept.atsLow || 0; st.bets.atsAll = kept.atsAll || 0; st.bets.atsHigh = kept.atsHigh || 0;
+    st.bets.pass = kept.pass || 0;
+    return { ok: true, refund: refund, keptAts: keepAts, keptPass: keepPass, msg: msg };
   }
 
   function rebet(st) {
@@ -930,15 +1096,22 @@ button:active{transform:scale(.97)}
     if (st.vigMode === "upfront") cost = round2(cost + calcVig(sumObj(target.buy)));
     if (cost <= 0) return { ok: false, msg: "No eligible bets to repeat" };
     if (st.credit + 1e-9 < cost) return { ok: false, msg: "Need " + fmtMoney(cost) + " to rebet" };
-    pushUndo(st);
-    // Refund any currently placed bets first? Interblock REBET adds if empty, or replaces cleanly.
-    // Let's add only when table is empty; if bets exist, refund them first so REBET is idempotent.
-    var curRefund = totalBets(st.bets);
-    if (curRefund > 0) {
-      if (st.vigMode === "upfront") curRefund = round2(curRefund + calcVig(sumObj(st.bets.buy)));
-      if (st.credit + curRefund + 1e-9 < cost) return { ok: false, msg: "Need " + fmtMoney(cost) + " to rebet" };
-      st.credit = round2(st.credit + curRefund);
+    var keepAts = lockedAtsTotal(st), keepPass = lockedPassTotal(st);
+    var kept = { atsLow: keepAts > 0 ? st.bets.atsLow : 0, atsAll: keepAts > 0 ? st.bets.atsAll : 0, atsHigh: keepAts > 0 ? st.bets.atsHigh : 0, pass: keepPass };
+    if (keepAts > 0) {
+      // don't charge again for ATS that must stay up
+      cost = round2(cost - (target.atsLow || 0) - (target.atsAll || 0) - (target.atsHigh || 0));
+      target.atsLow = kept.atsLow || 0; target.atsAll = kept.atsAll || 0; target.atsHigh = kept.atsHigh || 0;
     }
+    if (keepPass > 0) { cost = round2(cost - (target.pass || 0)); target.pass = keepPass; }
+    // Refund removable current bets first so REBET is idempotent.
+    var curRefund = round2(totalBets(st.bets) - keepAts - keepPass);
+    var curRemovableBuy = st.bets.buy;
+    if (curRefund > 0 && st.vigMode === "upfront") curRefund = round2(curRefund + calcVig(sumObj(curRemovableBuy)));
+    if (cost < 0) cost = 0;
+    if (st.credit + curRefund + 1e-9 < cost) return { ok: false, msg: "Need " + fmtMoney(cost) + " to rebet" };
+    pushUndo(st);
+    if (curRefund > 0) st.credit = round2(st.credit + curRefund);
     st.credit = round2(st.credit - cost);
     st.bets = target;
     return { ok: true, cost: cost };
@@ -972,20 +1145,23 @@ button:active{transform:scale(.97)}
     var totalWinProfit = 0; // pure profit won on this roll
     var totalReturned = 0;  // profit + returned stakes credited
     var totalLost = 0;
+    var events = []; // per-box settlement breakdown for the win/loss animations
 
-    function creditWin(label, profit, stakeReturn) {
+    function creditWin(label, profit, stakeReturn, box) {
       profit = floor2(profit);
       stakeReturn = round2(stakeReturn || 0);
       totalWinProfit = round2(totalWinProfit + profit);
       totalReturned = round2(totalReturned + profit + stakeReturn);
       st.credit = round2(st.credit + profit + stakeReturn);
       wins.push(label + " +" + fmtMoney(profit));
+      if (box) events.push({ box: box, kind: "win", amount: profit, label: label });
     }
-    function recordLoss(label, amt) {
+    function recordLoss(label, amt, box) {
       amt = round2(amt);
       if (amt <= 0) return;
       totalLost = round2(totalLost + amt);
       losses.push(label + " -" + fmtMoney(amt));
+      if (box) events.push({ box: box, kind: "loss", amount: amt, label: label });
     }
 
     // 1. Update rolls-since-last hardway counters
@@ -998,27 +1174,27 @@ button:active{transform:scale(.97)}
     if (st.bets.field > 0) {
       var fb = st.bets.field;
       st.bets.field = 0;
-      if (sum === 2 || sum === 12) creditWin("Field", fb * 2, fb);
-      else if (sum === 3 || sum === 4 || sum === 9 || sum === 10 || sum === 11) creditWin("Field", fb, fb);
-      else recordLoss("Field", fb);
+      if (sum === 2 || sum === 12) creditWin("Field", fb * 2, fb, "field");
+      else if (sum === 3 || sum === 4 || sum === 9 || sum === 10 || sum === 11) creditWin("Field", fb, fb, "field");
+      else recordLoss("Field", fb, "field");
     }
 
     // 3. One-roll C, E, C&E (always working)
     if (st.bets.propC > 0) {
       var pc = st.bets.propC; st.bets.propC = 0;
-      if (sum === 2 || sum === 3 || sum === 12) creditWin("Any Craps", pc * 7, pc);
-      else recordLoss("Any Craps", pc);
+      if (sum === 2 || sum === 3 || sum === 12) creditWin("Any Craps", pc * 7, pc, "propC");
+      else recordLoss("Any Craps", pc, "propC");
     }
     if (st.bets.propE > 0) {
       var pe = st.bets.propE; st.bets.propE = 0;
-      if (sum === 11) creditWin("Yo-11", pe * 15, pe);
-      else recordLoss("Yo-11", pe);
+      if (sum === 11) creditWin("Yo-11", pe * 15, pe, "propE");
+      else recordLoss("Yo-11", pe, "propE");
     }
     if (st.bets.propCE > 0) {
       var pce = st.bets.propCE; st.bets.propCE = 0;
-      if (sum === 2 || sum === 3 || sum === 12) creditWin("C&E", pce * 3, pce);
-      else if (sum === 11) creditWin("C&E", pce * 7, pce);
-      else recordLoss("C&E", pce);
+      if (sum === 2 || sum === 3 || sum === 12) creditWin("C&E", pce * 3, pce, "propCE");
+      else if (sum === 11) creditWin("C&E", pce * 7, pce, "propCE");
+      else recordLoss("C&E", pce, "propCE");
     }
 
     // 4. One-roll HOP BETS (always working)
@@ -1028,9 +1204,9 @@ button:active{transform:scale(.97)}
       if (!hb) continue;
       if (hk === pair) {
         var mult = hk[0] === hk[1] ? 30 : 15;
-        creditWin("Hop " + hk[0] + "-" + hk[1], hb * mult, hb);
+        creditWin("Hop " + hk[0] + "-" + hk[1], hb * mult, hb, "hops");
       } else {
-        recordLoss("Hop " + hk[0] + "-" + hk[1], hb);
+        recordLoss("Hop " + hk[0] + "-" + hk[1], hb, "hops");
       }
     }
     st.bets.hops = {};
@@ -1039,14 +1215,14 @@ button:active{transform:scale(.97)}
     if (working) {
       if (sum === 7) {
         NUMBERS.forEach(function (n) {
-          if (st.bets.place[n] > 0) { recordLoss("Place " + n, st.bets.place[n]); delete st.bets.place[n]; }
-          if (st.bets.buy[n] > 0) { recordLoss("Buy " + n, st.bets.buy[n]); delete st.bets.buy[n]; }
+          if (st.bets.place[n] > 0) { recordLoss("Place " + n, st.bets.place[n], "place-" + n); delete st.bets.place[n]; }
+          if (st.bets.buy[n] > 0) { recordLoss("Buy " + n, st.bets.buy[n], "buy-" + n); delete st.bets.buy[n]; }
         });
       } else {
         if (st.bets.place[sum] > 0) {
           var pb = st.bets.place[sum];
           var pp = PLACE_PAY[sum];
-          creditWin("Place " + sum, pb * pp[0] / pp[1], 0);
+          creditWin("Place " + sum, pb * pp[0] / pp[1], 0, "place-" + sum);
         }
         if (st.bets.buy[sum] > 0) {
           var bb = st.bets.buy[sum];
@@ -1054,7 +1230,7 @@ button:active{transform:scale(.97)}
           var gross = floor2(bb * bo[0] / bo[1]);
           var vig = calcVig(bb);
           // Both vig-on-win and vig-upfront (re-vigging to keep bet up) net gross - 5% vig
-          creditWin("Buy " + sum, round2(gross - vig), 0);
+          creditWin("Buy " + sum, round2(gross - vig), 0, "buy-" + sum);
         }
       }
     }
@@ -1065,9 +1241,9 @@ button:active{transform:scale(.97)}
         var hbet = st.bets.hard[hn] || 0;
         if (hbet <= 0) return;
         if (sum === hn && isHard) {
-          creditWin("Hard " + hn, hbet * HARD_PAY[hn], 0);
+          creditWin("Hard " + hn, hbet * HARD_PAY[hn], 0, "hard-" + hn);
         } else if (sum === 7 || (sum === hn && !isHard)) {
-          recordLoss("Hard " + hn, hbet);
+          recordLoss("Hard " + hn, hbet, "hard-" + hn);
           delete st.bets.hard[hn];
         }
       });
@@ -1076,24 +1252,24 @@ button:active{transform:scale(.97)}
     // 7. LUCKY ROLLER (ATS)
     if (sum === 7) {
       st.atsHits = [];
-      if (st.bets.atsLow > 0) { recordLoss("Low Rolls", st.bets.atsLow); st.bets.atsLow = 0; }
-      if (st.bets.atsHigh > 0) { recordLoss("High Rolls", st.bets.atsHigh); st.bets.atsHigh = 0; }
-      if (st.bets.atsAll > 0) { recordLoss("Roll'em All", st.bets.atsAll); st.bets.atsAll = 0; }
+      if (st.bets.atsLow > 0) { recordLoss("Low Rolls", st.bets.atsLow, "atsLow"); st.bets.atsLow = 0; }
+      if (st.bets.atsHigh > 0) { recordLoss("High Rolls", st.bets.atsHigh, "atsHigh"); st.bets.atsHigh = 0; }
+      if (st.bets.atsAll > 0) { recordLoss("Roll'em All", st.bets.atsAll, "atsAll"); st.bets.atsAll = 0; }
     } else {
       if (st.atsHits.indexOf(sum) === -1) st.atsHits.push(sum);
       var lowDone = LOW_NUMS.every(function (n) { return st.atsHits.indexOf(n) !== -1; });
       var highDone = HIGH_NUMS.every(function (n) { return st.atsHits.indexOf(n) !== -1; });
       if (lowDone && st.bets.atsLow > 0) {
         var al = st.bets.atsLow; st.bets.atsLow = 0;
-        creditWin("LOW ROLLS (30:1)", al * 30, al);
+        creditWin("LOW ROLLS (30:1)", al * 30, al, "atsLow");
       }
       if (highDone && st.bets.atsHigh > 0) {
         var ah = st.bets.atsHigh; st.bets.atsHigh = 0;
-        creditWin("HIGH ROLLS (30:1)", ah * 30, ah);
+        creditWin("HIGH ROLLS (30:1)", ah * 30, ah, "atsHigh");
       }
       if (lowDone && highDone && st.bets.atsAll > 0) {
         var aa = st.bets.atsAll; st.bets.atsAll = 0;
-        creditWin("ROLL'EM ALL (155:1)", aa * 155, aa);
+        creditWin("ROLL'EM ALL (155:1)", aa * 155, aa, "atsAll");
       }
     }
 
@@ -1103,7 +1279,7 @@ button:active{transform:scale(.97)}
       // Come-out roll: ONLY 7 wins; 2..6 and 8..12 ALL establish the point!
       if (sum === 7) {
         rollType = "seven-win";
-        if (st.bets.pass > 0) creditWin("Pass Line", st.bets.pass, 0);
+        if (st.bets.pass > 0) creditWin("Pass Line", st.bets.pass, 0, "pass");
       } else {
         st.point = sum;
       }
@@ -1111,18 +1287,18 @@ button:active{transform:scale(.97)}
       // Point is ON
       if (sum === wasPoint) {
         rollType = "pt-hit";
-        if (st.bets.pass > 0) creditWin("Pass Line", st.bets.pass, 0);
+        if (st.bets.pass > 0) creditWin("Pass Line", st.bets.pass, 0, "pass");
         if (st.bets.passOdds > 0) {
           var po = st.bets.passOdds;
           st.bets.passOdds = 0;
           var to = TRUE_ODDS[wasPoint];
-          creditWin("Pass Odds", po * to[0] / to[1], po);
+          creditWin("Pass Odds", po * to[0] / to[1], po, "passOdds");
         }
         st.point = null;
       } else if (sum === 7) {
         rollType = "seven-out";
-        if (st.bets.pass > 0) { recordLoss("Pass Line", st.bets.pass); st.bets.pass = 0; }
-        if (st.bets.passOdds > 0) { recordLoss("Pass Odds", st.bets.passOdds); st.bets.passOdds = 0; }
+        if (st.bets.pass > 0) { recordLoss("Pass Line", st.bets.pass, "pass"); st.bets.pass = 0; }
+        if (st.bets.passOdds > 0) { recordLoss("Pass Odds", st.bets.passOdds, "passOdds"); st.bets.passOdds = 0; }
         st.point = null;
       }
     }
@@ -1142,10 +1318,23 @@ button:active{transform:scale(.97)}
     if (activeBetTotal > 0) parts.push("Net " + (net >= 0 ? "+" : "") + fmtMoney(net));
     st.lastSummary = parts.join(" · ");
 
+    // Merge events per box (e.g. several hops settle on the HOP BETS button)
+    var byBox = {}, breakdown = [];
+    events.forEach(function (ev) {
+      var b = byBox[ev.box];
+      if (!b) { b = byBox[ev.box] = { box: ev.box, win: 0, loss: 0 }; breakdown.push(b); }
+      if (ev.kind === "win") b.win = round2(b.win + ev.amount); else b.loss = round2(b.loss + ev.amount);
+    });
+    breakdown.forEach(function (b) {
+      b.delta = round2(b.win - b.loss);
+      b.kind = b.delta > 0 ? "win" : b.delta < 0 ? "loss" : "flat";
+    });
+
     return {
       d1: d1, d2: d2, sum: sum, pair: pair, type: rollType,
       winProfit: totalWinProfit, lost: totalLost, net: net,
-      wins: wins, losses: losses, summary: st.lastSummary
+      wins: wins, losses: losses, summary: st.lastSummary,
+      events: events, breakdown: breakdown, hadBets: activeBetTotal > 0
     };
   }
 
@@ -1161,7 +1350,8 @@ button:active{transform:scale(.97)}
     createState: createState, emptyBets: emptyBets, totalBets: totalBets,
     isWorking: isWorking, calcVig: calcVig,
     addBet: addBet, pressBet: pressBet, betAcross: betAcross,
-    undoBet: undoBet, clearBets: clearBets, rebet: rebet,
+    undoBet: undoBet, clearBets: clearBets, rebet: rebet, removeBet: removeBet,
+    atsLocked: atsLocked, passLocked: passLocked,
     rollFairDice: rollFairDice, settleRoll: settleRoll, buildTrackerHash: buildTrackerHash
   };
 
@@ -1274,6 +1464,12 @@ button:active{transform:scale(.97)}
     var el = document.getElementById(id);
     if (el) el.innerHTML = chipHtml(amt);
   }
+  function setLock(el, on, cls) {
+    var old = el.querySelector(":scope > .lock-badge");
+    if (old) old.remove();
+    if (on) el.insertAdjacentHTML("afterbegin", '<span class="lock-badge ' + (cls || "") + '" title="Contract bet — stays up">🔒 LOCKED</span>');
+  }
+
   function setBtnChip(btnId, amt) {
     var b = document.getElementById(btnId);
     if (!b) return;
@@ -1320,6 +1516,14 @@ button:active{transform:scale(.97)}
     setBtnChip("betAtsLow", state.bets.atsLow);
     setBtnChip("betAtsAll", state.bets.atsAll);
     setBtnChip("betAtsHigh", state.bets.atsHigh);
+    var atsLive = atsLocked(state);
+    [["betAtsLow", "atsLow"], ["betAtsAll", "atsAll"], ["betAtsHigh", "atsHigh"]].forEach(function (p) {
+      var el = document.getElementById(p[0]);
+      var on = atsLive && state.bets[p[1]] > 0;
+      el.classList.toggle("locked-live", on);
+      setLock(el, on, "");
+    });
+    setLock(document.getElementById("betPass"), passLocked(state) && state.bets.pass > 0, "pass");
 
     // Point rail & pucks
     var rp = document.getElementById("railPuck");
@@ -1412,20 +1616,115 @@ button:active{transform:scale(.97)}
     saveState();
   }
 
-  function doRoll(d1, d2) {
+  var BOX_SEL = {
+    field: "#betField", pass: "#betPass", passOdds: "#betPassOdds",
+    propC: "#betPropC", propCE: "#betPropCE", propE: "#betPropE",
+    atsLow: "#betAtsLow", atsAll: "#betAtsAll", atsHigh: "#betAtsHigh", hops: "#hopBtn"
+  };
+  function boxEl(box) {
+    var m;
+    if (BOX_SEL[box]) return document.querySelector(BOX_SEL[box]);
+    if ((m = /^place-(\d+)$/.exec(box))) return document.querySelector('[data-place="' + m[1] + '"]');
+    if ((m = /^buy-(\d+)$/.exec(box))) return document.querySelector('[data-buy="' + m[1] + '"]');
+    if ((m = /^hard-(\d+)$/.exec(box))) return document.querySelector('[data-hard="' + m[1] + '"]');
+    return null;
+  }
+  function restart(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    setTimeout(function () { el.classList.remove(cls); }, 1700);
+  }
+  function fmtDelta(n) {
+    var a = Math.abs(n);
+    return (n < 0 ? "-$" : "+$") + (Math.abs(a - Math.round(a)) < 0.005 ? Math.round(a) : a.toFixed(2));
+  }
+  var pillTimer = null;
+  function playRollFx(res) {
+    // 1. rolled-number spotlight
+    if (res.sum === 7) {
+      var cls7 = res.type === "seven-out" ? "seven-spot-red" : "seven-spot-blue";
+      restart(document.getElementById("bubbleDome").parentNode, cls7);
+      var latest = document.querySelector("#histStrip .hroll.latest");
+      if (latest) restart(latest, cls7);
+      if (res.type === "seven-win") restart(document.getElementById("betPass"), cls7);
+    } else {
+      var col = document.querySelector('.ncol[data-num="' + res.sum + '"]');
+      if (col) restart(col, "roll-spot");
+    }
+    // dice land
     var dome = document.getElementById("bubbleDome");
     dome.classList.remove("rolling");
     void dome.offsetWidth;
     dome.classList.add("rolling");
+
+    // 2. per-bet floating deltas + glow/flash
+    var layer = document.getElementById("fxLayer");
+    layer.innerHTML = "";
+    var lane = {};
+    (res.breakdown || []).forEach(function (b) {
+      if (b.kind === "flat") return;
+      var el = boxEl(b.box);
+      if (!el) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      restart(el, b.kind === "win" ? "fx-win-glow" : "fx-loss-flash");
+      var key = Math.round(r.left / 20) + ":" + Math.round(r.top / 20);
+      var stack = lane[key] || 0; lane[key] = stack + 1;
+      var pop = document.createElement("span");
+      pop.className = "fx-pop " + b.kind;
+      pop.dataset.box = b.box;
+      pop.textContent = fmtDelta(b.delta);
+      pop.style.left = Math.max(22, Math.min(window.innerWidth - 22, r.left + r.width / 2)) + "px";
+      pop.style.top = Math.max(30, r.top + r.height * 0.35 - stack * 18) + "px";
+      layer.appendChild(pop);
+    });
+    setTimeout(function () { layer.innerHTML = ""; }, 1900);
+
+    // 3. outcome pill
+    var pill = document.getElementById("outcomePill");
+    var tag = res.type === "seven-out" ? " OUT" : res.type === "seven-win" ? " WIN" : res.type === "pt-hit" ? " MADE" : "";
+    var netCls = res.net > 0 ? "win" : res.net < 0 ? "loss" : "flat";
+    pill.className = "outcome-pill " + (res.type === "seven-out" || res.type === "seven-win" ? res.type : "");
+    pill.innerHTML = '<span class="op-dice">' + dieHtml(res.d1, "") + dieHtml(res.d2, "") + '</span>' +
+      '<span class="op-tot">' + res.sum + tag + '</span>' +
+      (res.hadBets ? '<span>·</span><span class="op-net ' + netCls + '">' + fmtDelta(res.net) + '</span>' : "");
+    void pill.offsetWidth;
+    pill.classList.add("show");
+    clearTimeout(pillTimer);
+    pillTimer = setTimeout(function () { pill.classList.remove("show"); }, 1850);
+  }
+
+  function doRoll(d1, d2) {
     var pair = (d1 && d2) ? [d1, d2] : rollFairDice();
-    settleRoll(state, pair[0], pair[1]);
+    var res = settleRoll(state, pair[0], pair[1]);
     render();
+    playRollFx(res);
   }
 
   function openModal(id) { document.getElementById(id).classList.add("open"); }
   function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
+  function bindTakeDown() {
+    document.addEventListener("contextmenu", function (e) {
+      var t = e.target.closest("[data-bet],[data-buy],[data-place],[data-hard],[data-hop]");
+      if (!t) return;
+      e.preventDefault();
+      var kind, key = null;
+      if (t.dataset.buy) { kind = "buy"; key = t.dataset.buy; }
+      else if (t.dataset.place) { kind = "place"; key = t.dataset.place; }
+      else if (t.dataset.hard) { kind = "hard"; key = t.dataset.hard; }
+      else if (t.dataset.hop) { kind = "hops"; key = t.dataset.hop; }
+      else kind = t.dataset.bet;
+      var r = removeBet(state, kind, key);
+      if (!r.ok) showToast(r.msg);
+      else showToast("Took down " + fmtMoney(r.refund));
+      render();
+    });
+  }
+
   function bindEvents() {
+    bindTakeDown();
     document.getElementById("chipTray").addEventListener("click", function (e) {
       var b = e.target.closest(".chip");
       if (!b) return;
@@ -1511,6 +1810,7 @@ button:active{transform:scale(.97)}
     document.getElementById("clearBtn").addEventListener("click", function () {
       var r = clearBets(state);
       if (!r.ok) showToast(r.msg);
+      else if (r.keptAts > 0 || r.keptPass > 0) showToast(r.msg);
       render();
     });
 
